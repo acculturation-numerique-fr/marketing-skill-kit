@@ -1,0 +1,15 @@
+# openai.yaml — Métadonnées Codex (UI + invocation)
+# Ce fichier est lu UNIQUEMENT par Codex. Claude Code l'ignore.
+# Il ne duplique pas SKILL.md : il ne porte que l'apparence et la politique d'appel.
+
+display_name: "Marketing Skill Kit"
+short_description: "Coach stratégique GTM : 10 étapes, 5 livrables ADF, validation humaine."
+
+# Politique d'invocation.
+#   explicit  → l'utilisateur déclenche avec $marketing-skill-kit
+#   implicit  → Codex peut le sélectionner automatiquement selon le prompt
+# On autorise les deux : démarrage déterministe en démo, souplesse en usage libre.
+invocation: implicit
+
+# Invocation explicite recommandée en formation (démarrage net devant un public) :
+#   $marketing-skill-kit

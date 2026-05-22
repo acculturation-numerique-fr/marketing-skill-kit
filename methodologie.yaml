@@ -1,0 +1,155 @@
+---
+# =============================================================================
+#  methodologie.yaml — SOURCE DE VÉRITÉ UNIQUE
+# -----------------------------------------------------------------------------
+#  Ce fichier pilote l'orchestrateur. Toute la séquence de travail vit ICI.
+#  Aucune autre source ne définit l'ordre des étapes, les livrables ou les
+#  balises. SKILL.md lit ce fichier ; il ne le duplique pas.
+#
+#  Modèle mental :
+#    10 étapes  →  5 livrables  →  chaque étape invoque UN rôle d'agent.
+#  Les rôles d'agent sont décrits dans :
+#    .agents/skills/marketing-skill-kit/prompts/marketing/agents_marketing.md
+# =============================================================================
+
+formation: "Marketing Skill Kit"
+version: "2.0.0"
+description: >
+  Méthodologie agentique de cadrage stratégique et de go-to-market.
+  Transforme un LLM (Claude ou Codex) en planneur stratégique senior via une
+  logique de production de livrables ADF validés en HITL.
+
+# -----------------------------------------------------------------------------
+#  Commandes que l'utilisateur peut lancer dans le chat
+# -----------------------------------------------------------------------------
+commandes:
+  "/init": >
+    Initialise une session. L'orchestrateur lit knowledge/, dialogue avec
+    l'utilisateur pour cadrer son cas, puis copie templates/ -> workspace/.
+  "/next": "Passe à l'étape suivante une fois la checklist HITL validée."
+  "/status": "Affiche l'étape courante et le statut de chaque livrable."
+
+# -----------------------------------------------------------------------------
+#  Livrables (les 5 documents ADF du workspace)
+# -----------------------------------------------------------------------------
+livrables:
+  - id: ENTREPRISE
+    fichier: "workspace/ENTREPRISE.md"
+    role: "Identité, activités, offres, diagnostic interne"
+  - id: MARCHE
+    fichier: "workspace/MARCHE.md"
+    role: "Segments, concurrence, environnement, diagnostic offre"
+  - id: PROBLEME
+    fichier: "workspace/PROBLEME.md"
+    role: "Constat, objectifs SMART, moyens, indicateurs"
+  - id: SOLUTION
+    fichier: "workspace/SOLUTION.md"
+    role: "Offre, cibles, positionnement, différenciation"
+  - id: GTM
+    fichier: "workspace/GTM.md"
+    role: "JTBD, USP, Value Proposition Canvas, Customer Journey, activation"
+
+# -----------------------------------------------------------------------------
+#  Séquence : 10 étapes (issues du Bootcamp GTM), mappées aux 5 livrables.
+#  Chaque étape : un livrable cible, des balises XML, un rôle d'agent, un
+#  framework, un prompt de référence.
+# -----------------------------------------------------------------------------
+sequences:
+
+  - id: 1
+    nom: "Cadrage de la problématique"
+    etapes:
+
+      - etape: "1"
+        nom: "Description de l'entreprise"
+        livrable: ENTREPRISE
+        balises_xml: ["identite", "activites", "offres_existantes"]
+        agent: "Brand Strategy"
+        framework: "Chaîne de valeur (interne)"
+        prompt: "prompts/management/analyse_action.md#1.0"
+        but: "Poser l'identité, les activités clés et les offres actuelles."
+
+      - etape: "2"
+        nom: "Analyse du marché"
+        livrable: MARCHE
+        balises_xml: ["segments_clients", "concurrence", "environnement"]
+        agent: "Market Intelligence"
+        framework: "PESTEL + 5 forces de Porter"
+        prompt: "prompts/management/etude_de_marche.md#tendances"
+        but: "Cartographier cibles, concurrence directe/indirecte, macro-environnement."
+
+      - etape: "3"
+        nom: "Hiérarchisation des cibles"
+        livrable: MARCHE
+        balises_xml: ["segments_clients"]
+        agent: "Customer Journey"
+        framework: "Personas + matrice de priorisation"
+        prompt: "prompts/management/etude_de_marche.md#personas"
+        but: "Construire et hiérarchiser les personas prioritaires."
+
+      - etape: "4"
+        nom: "Diagnostic général de l'entreprise"
+        livrable: ENTREPRISE
+        balises_xml: ["forces_faiblesses"]
+        agent: "Brand Strategy"
+        framework: "VRIO"
+        prompt: "prompts/management/analyse_action.md#1.3"
+        but: "Identifier forces et faiblesses internes étayées par des faits."
+
+      - etape: "5"
+        nom: "Diagnostic spécifique de l'offre"
+        livrable: MARCHE
+        balises_xml: ["diagnostic_offre"]
+        agent: "Brand Strategy"
+        framework: "SWOT (synthèse interne x externe)"
+        prompt: "prompts/management/etude_de_marche.md#swot"
+        but: "Positionner l'offre actuelle face à la concurrence et au marché."
+
+      - etape: "6"
+        nom: "Formulation de la problématique"
+        livrable: PROBLEME
+        balises_xml: ["constat", "objectifs", "moyens", "indicateurs"]
+        agent: "Campaign Planner"
+        framework: "Objectifs SMART + arbre de KPI"
+        prompt: "prompts/management/analyse_action.md#3.1"
+        but: "Poser le constat, les objectifs SMART et les indicateurs de succès."
+
+  - id: 2
+    nom: "Définition de la solution"
+    etapes:
+
+      - etape: "7"
+        nom: "Formalisation des besoins (JTBD)"
+        livrable: SOLUTION
+        balises_xml: ["jtbd"]
+        agent: "Customer Journey"
+        framework: "Jobs To Be Done"
+        prompt: "prompts/management/brainstorm.md"
+        but: "Expliciter le job que le client cherche à accomplir."
+
+      - etape: "8"
+        nom: "Définition de l'offre et de l'USP"
+        livrable: SOLUTION
+        balises_xml: ["offres_proposees", "cibles", "positionnement", "differenciation"]
+        agent: "Brand Strategy"
+        framework: "USP + Océan Bleu"
+        prompt: "prompts/management/etude_de_marche.md#positionnement"
+        but: "Définir l'offre, la cible, le positionnement et la différenciation."
+
+      - etape: "9"
+        nom: "Validation des hypothèses (VPC)"
+        livrable: SOLUTION
+        balises_xml: ["value_proposition_canvas"]
+        agent: "Brand Strategy"
+        framework: "Value Proposition Canvas + pré-mortem"
+        prompt: "prompts/management/analyse_action.md#1.3"
+        but: "Confronter pains/gains aux pain relievers/gain creators ; tester la robustesse."
+
+      - etape: "10"
+        nom: "Stratégie de go-to-market"
+        livrable: GTM
+        balises_xml: ["customer_journey", "ecosysteme_editorial", "leviers_activation"]
+        agent: "Campaign Planner"
+        framework: "Customer Journey + leviers d'activation"
+        prompt: "prompts/management/etude_de_marche.md#gtm"
+        but: "Cartographier le parcours, l'écosystème éditorial et les leviers de lancement."
