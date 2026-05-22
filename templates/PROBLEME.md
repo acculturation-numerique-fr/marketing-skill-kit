@@ -11,6 +11,11 @@ actions_suivantes:
   - "Établir les indicateurs de succès dans <indicateurs>"
 ---
 
+> [!WARNING]
+> ⚠️ **MODÈLE VIERGE — NE PAS ÉDITER**
+> Ce fichier sert de modèle pédagogique pour initialiser vos documents. 
+> Pour rédiger vos livrables ou interagir avec l'agent, travaillez exclusivement sur les fichiers du dossier `workspace/` (ex. `workspace/PROBLEME.md`).
+
 # Description de la Problématique
 
 *Guide rapide : Ce document sert à poser le diagnostic précis et la problématique à résoudre. Remplissez les balises ci-dessous ou laissez l'agent consolider vos notes d'ateliers.*

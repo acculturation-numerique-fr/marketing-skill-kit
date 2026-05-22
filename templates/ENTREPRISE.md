@@ -10,6 +10,11 @@ actions_suivantes:
   - "Lister les offres existantes dans <offres_existantes>"
 ---
 
+> [!WARNING]
+> ⚠️ **MODÈLE VIERGE — NE PAS ÉDITER**
+> Ce fichier sert de modèle pédagogique pour initialiser vos documents. 
+> Pour rédiger vos livrables ou interagir avec l'agent, travaillez exclusivement sur les fichiers du dossier `workspace/` (ex. `workspace/ENTREPRISE.md`).
+
 # Description de l'Entreprise
 
 *Guide rapide : Ce document sert à définir les caractéristiques internes de votre organisation. Remplissez les balises ci-dessous avec vos notes ou laissez l'agent structurer vos réponses après discussion.*

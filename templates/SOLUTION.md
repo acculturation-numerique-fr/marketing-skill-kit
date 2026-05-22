@@ -13,6 +13,11 @@ actions_suivantes:
   - "Valider l'adéquation besoin/offre dans <value_proposition_canvas>"
 ---
 
+> [!WARNING]
+> ⚠️ **MODÈLE VIERGE — NE PAS ÉDITER**
+> Ce fichier sert de modèle pédagogique pour initialiser vos documents. 
+> Pour rédiger vos livrables ou interagir avec l'agent, travaillez exclusivement sur les fichiers du dossier `workspace/` (ex. `workspace/SOLUTION.md`).
+
 # Définition de la Solution
 
 *Guide rapide : ce document définit l'offre, du besoin client à sa validation. Il porte les étapes 7 (besoin), 8 (offre) et 9 (validation), dans l'ordre logique.*

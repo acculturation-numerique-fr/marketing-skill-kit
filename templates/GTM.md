@@ -10,6 +10,11 @@ actions_suivantes:
   - "Prioriser les leviers de lancement dans <leviers_activation>"
 ---
 
+> [!WARNING]
+> ⚠️ **MODÈLE VIERGE — NE PAS ÉDITER**
+> Ce fichier sert de modèle pédagogique pour initialiser vos documents. 
+> Pour rédiger vos livrables ou interagir avec l'agent, travaillez exclusivement sur les fichiers du dossier `workspace/` (ex. `workspace/GTM.md`).
+
 # Stratégie Go-To-Market
 
 *Guide rapide : ce document transforme la solution validée (SOLUTION.md) en plan de lancement actionnable. Il porte l'étape 10 — le lancement.*

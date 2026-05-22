@@ -11,6 +11,11 @@ actions_suivantes:
   - "Synthétiser le diagnostic de l'offre dans <diagnostic_offre>"
 ---
 
+> [!WARNING]
+> ⚠️ **MODÈLE VIERGE — NE PAS ÉDITER**
+> Ce fichier sert de modèle pédagogique pour initialiser vos documents. 
+> Pour rédiger vos livrables ou interagir avec l'agent, travaillez exclusivement sur les fichiers du dossier `workspace/` (ex. `workspace/MARCHE.md`).
+
 # Analyse du Marché
 
 *Guide rapide : ce document cartographie l'environnement externe. Remplissez les balises ou laissez l'agent consolider vos observations.*
