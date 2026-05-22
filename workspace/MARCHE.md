@@ -11,6 +11,7 @@ actions_suivantes:
   - "Synthétiser le diagnostic de l'offre dans <diagnostic_offre>"
 ---
 
+
 # Analyse du Marché
 
 *Guide rapide : ce document cartographie l'environnement externe. Remplissez les balises ou laissez l'agent consolider vos observations.*

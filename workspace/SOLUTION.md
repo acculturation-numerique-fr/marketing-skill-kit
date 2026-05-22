@@ -13,6 +13,7 @@ actions_suivantes:
   - "Valider l'adéquation besoin/offre dans <value_proposition_canvas>"
 ---
 
+
 # Définition de la Solution
 
 *Guide rapide : ce document définit l'offre, du besoin client à sa validation. Il porte les étapes 7 (besoin), 8 (offre) et 9 (validation), dans l'ordre logique.*

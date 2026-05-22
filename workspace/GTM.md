@@ -10,6 +10,7 @@ actions_suivantes:
   - "Prioriser les leviers de lancement dans <leviers_activation>"
 ---
 
+
 # Stratégie Go-To-Market
 
 *Guide rapide : ce document transforme la solution validée (SOLUTION.md) en plan de lancement actionnable. Il porte l'étape 10 — le lancement.*

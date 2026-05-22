@@ -10,6 +10,7 @@ actions_suivantes:
   - "Lister les offres existantes dans <offres_existantes>"
 ---
 
+
 # Description de l'Entreprise
 
 *Guide rapide : Ce document sert à définir les caractéristiques internes de votre organisation. Remplissez les balises ci-dessous avec vos notes ou laissez l'agent structurer vos réponses après discussion.*

@@ -11,6 +11,7 @@ actions_suivantes:
   - "Établir les indicateurs de succès dans <indicateurs>"
 ---
 
+
 # Description de la Problématique
 
 *Guide rapide : Ce document sert à poser le diagnostic précis et la problématique à résoudre. Remplissez les balises ci-dessous ou laissez l'agent consolider vos notes d'ateliers.*
