@@ -41,7 +41,10 @@ install_project() {
   if [ ! -d "$ROOT/workspace" ] || [ -z "$(ls -A "$ROOT/workspace" 2>/dev/null)" ]; then
     echo "• Seeding ./workspace from ./templates..."
     mkdir -p "$ROOT/workspace"
-    cp "$ROOT"/templates/*.md "$ROOT/workspace/" 2>/dev/null || true
+    for f in "$ROOT"/templates/*.md; do
+      [ -e "$f" ] || continue
+      sed '/<!-- TEMPLATE_WARNING_START -->/,/<!-- TEMPLATE_WARNING_END -->/d' "$f" > "$ROOT/workspace/$(basename "$f")"
+    done
   fi
 
   generate_local_settings
@@ -82,7 +85,11 @@ JSON
 # --- Reset workspace back to blank templates ---------------------------------
 reset_workspace() {
   echo "• Resetting ./workspace from ./templates..."
-  cp "$ROOT"/templates/*.md "$ROOT/workspace/"
+  mkdir -p "$ROOT/workspace"
+  for f in "$ROOT"/templates/*.md; do
+    [ -e "$f" ] || continue
+    sed '/<!-- TEMPLATE_WARNING_START -->/,/<!-- TEMPLATE_WARNING_END -->/d' "$f" > "$ROOT/workspace/$(basename "$f")"
+  done
   echo "✓ Workspace reset."
 }
 

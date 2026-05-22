@@ -13,10 +13,12 @@ actions_suivantes:
   - "Valider l'adéquation besoin/offre dans <value_proposition_canvas>"
 ---
 
+<!-- TEMPLATE_WARNING_START -->
 > [!WARNING]
 > ⚠️ **MODÈLE VIERGE — NE PAS ÉDITER**
 > Ce fichier sert de modèle pédagogique pour initialiser vos documents. 
 > Pour rédiger vos livrables ou interagir avec l'agent, travaillez exclusivement sur les fichiers du dossier `workspace/` (ex. `workspace/SOLUTION.md`).
+<!-- TEMPLATE_WARNING_END -->
 
 # Définition de la Solution
 
