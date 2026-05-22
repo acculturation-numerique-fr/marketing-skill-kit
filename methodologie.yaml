@@ -13,7 +13,6 @@
 # =============================================================================
 
 formation: "Marketing Skill Kit"
-version: "2.0.0"
 description: >
   Méthodologie agentique de cadrage stratégique et de go-to-market.
   Transforme un LLM (Claude ou Codex) en planneur stratégique senior via une

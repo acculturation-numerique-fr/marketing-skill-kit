@@ -105,10 +105,4 @@ mécaniquement** toute modification de `templates/`. Il est local (git-ignoré) 
 chacun garde le sien, rien n'est imposé dans le repo partagé. Vous pouvez l'ouvrir,
 le lire, le modifier — ce n'est pas une boîte noire.
 
----
 
-## Feuille de route
-
-- **v1 (ici)** : orchestrateur + 6 rôles invoqués séquentiellement, 5 livrables, HITL.
-- **v2 (envisagé)** : les 6 rôles en skills physiquement séparés ; scripts Python /
-  frontend si le concept est validé.
