@@ -4,6 +4,11 @@
 > Vous déposez votre cas, l'agent vous coache à travers 10 étapes et produit
 > 5 livrables stratégiques — du cadrage au go-to-market.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Standard: ADF](https://img.shields.io/badge/Standard-ADF-brightgreen.svg)](#le-format-adf)
+[![Agent: Claude & Codex](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex-orange.svg)](#brancher-claude)
+[![Obsidian: Compatible](https://img.shields.io/badge/Obsidian-Compatible-purple.svg)](#couche-obsidian-optionnelle)
+
 Compatible **Claude** (Code, Skills, MCP) et **Codex**. Aucun code à écrire.
 
 ---
@@ -20,6 +25,25 @@ Pour rendre le skill disponible partout :
 
 ```bash
 ./install.sh user           # installe le skill pour Claude Code ET Codex
+```
+
+---
+
+## Arborescence
+
+Voici l'organisation des ressources du dépôt :
+
+```text
+marketing-skill-kit/
+├── AGENTS.md          # Constitution de l'agent
+├── CLAUDE.md          # Point d'entrée pour Claude Code (importe AGENTS.md)
+├── README.md          # Ce fichier
+├── install.sh         # Script d'installation
+├── methodologie.yaml  # Séquence de la méthode
+├── templates/         # Modèles ADF vierges (protégés)
+├── knowledge/         # Vos sources pour le cas pratique
+├── workspace/         # Fichiers de travail actifs de vos livrables
+└── .agents/           # Moteur du skill (prompts et frameworks)
 ```
 
 ---
