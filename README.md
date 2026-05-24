@@ -148,16 +148,10 @@ Le format **ADF** (détail dans [`AGENTS.md`](AGENTS.md)) fonctionne comme une A
 Exemple d'édition ciblée :
 
 ```xml
-<!-- AVANT -->
 <identite>
-[Renseignez ici le nom de l'entreprise, son secteur et sa mission principale.]
-</identite>
-
-<!-- APRÈS -->
-<identite>
-Nom : Acme Analytics
-Secteur : SaaS B2B (marketing intelligence)
-Mission : Aider les équipes marketing à décider plus vite avec des analyses fiables et actionnables.
+Nom : [Nom de l'entreprise]
+Secteur : [Secteur principal]
+Mission : [Proposition de mission claire et actionnable]
 </identite>
 ```
 
