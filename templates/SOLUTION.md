@@ -43,7 +43,7 @@ actions_suivantes:
 </solution_retenue>
 
 ## 1. Job To Be Done (JTBD)
-<!-- INSTRUCTION : Le « job » que le client cherche à accomplir, au-delà du produit. Étape 7 — rôle Customer Journey. Format : « Quand [situation], je veux [motivation], afin de [résultat]. » Distinguez job fonctionnel, émotionnel, social. -->
+<!-- INSTRUCTION : Le « job » que le client cherche à accomplir, au-delà du produit. Étape 9 — rôle Brand Strategy (contribution Customer Journey). Format : « Quand [situation], je veux [motivation], afin de [résultat]. » Distinguez job fonctionnel, émotionnel, social. -->
 <jtbd>
 [Formulez le ou les jobs principaux du client. C'est le besoin réel auquel la solution devra répondre.]
 </jtbd>
@@ -80,7 +80,7 @@ actions_suivantes:
 
 ---
 
-## Protocole de Validation Humaine — Étape 7 (JTBD)
+## Protocole de Validation Humaine — Étape 7 (Scénarios)
 - [ ] Les <scenarios_prospectifs> couvrent des évolutions crédibles et contrastées.
 
 ## Protocole de Validation Humaine — Étape 8 (Offre)
