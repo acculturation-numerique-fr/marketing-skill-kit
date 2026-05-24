@@ -36,8 +36,10 @@ marketing-skill-kit/
 | [`templates/`](templates/) | **Modèles** — Les 5 livrables vierges au format ADF. Protégés en écriture.          |
 | [`workspace/`](workspace/) | **Output** — Vos 5 livrables stratégiques co-développés avec l'agent.                |
 | [`.agents/`](.agents/)     | **Moteur** — L'orchestrateur de la méthodologie et les configurations d'agents.        |
+---
 
-### Flux de données
+## Flux de données
+
 
 ```mermaid
 graph LR
