@@ -7,7 +7,7 @@ statut: "En cours" # En cours | À Valider | Validé
 actions_suivantes:
   - "Décrire les scénarios prospectifs dans <scenarios_prospectifs>"
   - "Hiérarchiser les options dans <options_solution>"
-  - "Qualifier la solution retenue dans <solution_retendue>"
+  - "Qualifier la solution retenue dans <solution_retenue>"
   - "Formaliser le job client dans <jtbd>"
   - "Définir l'offre et la proposition de valeur dans <offres_proposees>"
   - "Valider l'adéquation besoin/offre dans <value_proposition_canvas>"
@@ -38,9 +38,9 @@ actions_suivantes:
 
 ## 0 ter. Solution retenue (Étape 9)
 <!-- INSTRUCTION : Précisez la solution sélectionnée et les critères de validation associés avant formalisation complète. -->
-<solution_retendue>
+<solution_retenue>
 [Indiquez la solution choisie, pourquoi elle est retenue, et les critères de succès/risques.]
-</solution_retendue>
+</solution_retenue>
 
 ## 1. Job To Be Done (JTBD)
 <!-- INSTRUCTION : Le « job » que le client cherche à accomplir, au-delà du produit. Étape 7 — rôle Customer Journey. Format : « Quand [situation], je veux [motivation], afin de [résultat]. » Distinguez job fonctionnel, émotionnel, social. -->
@@ -87,7 +87,7 @@ actions_suivantes:
 - [ ] Les <options_solution> sont priorisées avec des critères explicites.
 
 ## Protocole de Validation Humaine — Étape 9 (Validation)
-- [ ] La <solution_retendue> est justifiée et validée par des critères clairs.
+- [ ] La <solution_retenue> est justifiée et validée par des critères clairs.
 - [ ] Le <jtbd> capture un vrai job client, pas une description de produit.
 - [ ] L'offre <offres_proposees> répond au job identifié.
 - [ ] Les <cibles>, le <positionnement> et la <differenciation> sont cohérents.

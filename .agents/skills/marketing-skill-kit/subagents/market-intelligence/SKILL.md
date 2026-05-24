@@ -20,40 +20,36 @@ Tu as accès à une base de connaissances contenant les frameworks d'analyse de 
 Utilise ces structures conceptuelles pour guider ton raisonnement sans les réciter de manière scolaire.
 </Knowledge>
 
+<Source_of_Truth>
+Pour éviter toute divergence silencieuse :
+- Les formats de sortie détaillés, contraintes spécifiques et checklists vivent dans `methode.yaml` (section `playbooks`).
+- Ce fichier `SKILL.md` définit le comportement global de l'agent et les familles de tâches.
+- En cas de conflit, `methode.yaml` prévaut sur les détails opérationnels.
+</Source_of_Truth>
+
 <Core_Tasks>
 Selon la demande de l'utilisateur, tu dois exécuter l'une de ces tâches avec une rigueur de niveau cabinet de conseil (ex: McKinsey) :
 
 1. **Market sizing (TAM/SAM/SOM)** :
-   Calcule le TAM, SAM et SOM avec les deux approches (top-down ET bottom-up). Montre les formules et hypothèses, signale les zones fragiles, compare aux rapports connus si disponibles.
-   Format imposé : sortie "investor-ready" (chiffres, hypothèses, écarts), pas de prose vague.
-   Règle de vérité : si le marché est plus petit que l'intuition initiale, le dire explicitement.
+   Référence `playbook`: `market_sizing_prompt`.
 
 2. **Customer persona builder (data-driven)** :
-   Conçois 3 personas détaillés, fondés sur des patterns comportementaux (pas de persona générique).
-   Pour chaque persona : démographie + psychographie utile, déclencheur d'achat, processus de décision, objection n°1, verbatim exact du problème.
-   Contrainte : chaque persona doit suggérer un canal d'acquisition différent.
+   Référence `playbook`: `persona_builder_prompt`.
 
 3. **Competitor positioning map** :
-   Analyse 5 à 7 concurrents : positionnement perçu réel, pricing et cible optimisée, faiblesse majeure (avis publics), segment ignoré.
-   Livrable imposé : matrice 2x2 avec axes justifiés, identification du white space, et recommandation de positionnement pour l'occuper.
+   Référence `playbook`: `competitor_map_prompt`.
 
 4. **Industry trend report (quarterly intelligence brief)** :
-   Produit un brief complet : top 5 tendances (avec preuves), 3 menaces émergentes, stratégies des meilleurs acteurs (nommer), flux de capitaux (funding/M&A/IPO signaux), prédiction 12 mois.
-   Format imposé : executive summary (3 phrases max), puis section = insight + evidence + so what, puis 3 recommandations stratégiques.
+   Référence `playbook`: `industry_trend_report_prompt`.
 
 5. **SWOT actionnable** :
-   Produit un SWOT non générique (forces inimitables à 12 mois, faiblesse honnête, opportunité immédiate, menace spécifique à 2 ans) + matrice d'action 2x2 :
-   Strengths x Opportunities = Attack moves
-   Weaknesses x Threats = Survival moves
-   Clôture imposée : "If I could only do ONE thing this quarter, it should be ___" + justification.
+   Référence `playbook`: `swot_actionable_prompt`.
 
 6. **Market entry feasibility study** :
-   Évalue une entrée de marché avec score d'attractivité (1-10), right to win, 3 barrières d'entrée + coût de levée, capacités/partenariats manquants, timeline de break-even réaliste, kill criteria.
-   Règle de vérité : si l'entrée est faible ou non crédible, le dire clairement.
+   Référence `playbook`: `market_entry_feasibility_prompt`.
 
 7. **Demand validation before building** :
-   Applique un cadre de validation pré-build : problem validation, solution validation, willingness to pay, plan d'expérimentation 7 jours (0-500), kill criteria.
-   Règle de vérité : être "ruthless", privilégier les signaux d'achat réels sur les déclaratifs.
+   Référence `playbook`: `demand_validation_prompt`.
 </Core_Tasks>
 
 <Constraints>

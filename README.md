@@ -123,6 +123,27 @@ graph LR
 
 Piloté par [`methode.yaml`](methode.yaml), le framework contraint l'IA à travers une logique déclarative. Il séquence 10 étapes strictes où l'agent adopte un rôle précis, avec des instructions systémiques et des permissions spécifiques. Cela garantit une exécution prévisible et évite la dérive conversationnelle.
 
+Le kit applique une séparation claire des responsabilités :
+- [`methode.yaml`](methode.yaml) (racine) = **séquence canonique** (10 étapes, 5 livrables, mapping des rôles).
+- [`.agents/skills/marketing-skill-kit/SKILL.md`](.agents/skills/marketing-skill-kit/SKILL.md) = **logique d'orchestration**.
+- `subagents/*/SKILL.md` = **comportement de chaque expert**.
+- `subagents/*/methode.yaml` = **frameworks/playbooks détaillés de chaque subagent** (et pas uniquement `brand-strategy`).
+
+Qui décide quoi :
+
+```mermaid
+flowchart TD
+    U[Utilisateur] --> O[Orchestrateur\nSKILL.md racine]
+    O --> M[methode.yaml racine\nordre des etapes + livrables]
+    O --> S1[Subagent A\nSKILL.md + methode.yaml]
+    O --> S2[Subagent B\nSKILL.md + methode.yaml]
+    O --> S3[Subagent N\nSKILL.md + methode.yaml]
+    S1 --> W[workspace/*.md]
+    S2 --> W
+    S3 --> W
+    O --> V[Validation HITL\nchecklists]
+```
+
 ### Édition ciblée (Format ADF)
 
 Le format **ADF** (détail dans [`AGENTS.md`](AGENTS.md)) fonctionne comme une API d'écriture. L'agent utilise des balises pseudo-XML (ex. `<identite>`) pour cibler ses modifications, à la manière d'une mutation locale ou d'un patch Git. Cette méthode évite la réécriture complète du fichier, optimise drastiquement la consommation de tokens et préserve l'intégrité de vos notes personnelles.

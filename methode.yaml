@@ -282,7 +282,7 @@ sequences:
       - etape: "9"
         nom: "Sélection et validation d'une solution viable"
         livrable: SOLUTION
-        balises_xml: ["solution_retendue", "jtbd", "offres_proposees", "cibles", "positionnement", "differenciation", "value_proposition_canvas"]
+        balises_xml: ["solution_retenue", "jtbd", "offres_proposees", "cibles", "positionnement", "differenciation", "value_proposition_canvas"]
         agent: "Brand Strategy"
         framework: "Critères de décision + USP + Value Proposition Canvas + pré-mortem"
         but: "Retenir une solution, la formaliser en offre (JTBD/USP/VPC) et tester sa robustesse."
