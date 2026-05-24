@@ -1,4 +1,4 @@
-# Marketing Skill Kit
+# Kit agentique d'analyse et de décision marketing
 
 > Un repo vivant qui transforme Claude ou Codex en **planneur stratégique senior**.
 > Vous déposez votre cas, l'agent vous coache à travers 10 étapes et produit
@@ -13,7 +13,7 @@ Compatible **Claude** (Code, Skills, MCP) et **Codex**. Aucun code à écrire.
 
 ---
 
-## Installation (5 minutes)
+## Installation
 
 ```bash
 git clone <url-du-repo> marketing-skill-kit
@@ -52,12 +52,12 @@ marketing-skill-kit/
 
 Le repo raconte une histoire en 4 temps :
 
-| Dossier | Rôle |
-| :-- | :-- |
+| Dossier        | Rôle                                                                            |
+| :------------- | :------------------------------------------------------------------------------- |
 | `knowledge/` | **Input** — vous y déposez vos documents (entreprise, marché, annexes). |
-| `templates/` | **Modèles** — les 5 livrables vierges (on n'y touche pas). |
-| `workspace/` | **Output** — vos 5 livrables remplis : le cas d'étude vivant. |
-| `.agents/` | **Moteur** — l'orchestrateur, les 6 rôles d'agent, les frameworks. |
+| `templates/` | **Modèles** — les 5 livrables vierges (on n'y touche pas).               |
+| `workspace/` | **Output** — vos 5 livrables remplis : le cas d'étude vivant.            |
+| `.agents/`   | **Moteur** — l'orchestrateur, les 6 rôles d'agent, les frameworks.       |
 
 À la racine, 4 fichiers cadrent le tout : `README.md` (vous êtes ici),
 `AGENTS.md` (la constitution de l'agent), `methodologie.yaml` (la séquence,
@@ -86,7 +86,7 @@ Détail : `.agents/skills/marketing-skill-kit/references/adf.md`.
 
 ---
 
-## Couche Obsidian (optionnelle)
+## Couche Obsidian
 
 Le repo s'ouvre tel quel comme **vault Obsidian** — vos analyses restent en local,
 réutilisables d'une session à l'autre (votre « second cerveau »).
@@ -121,12 +121,10 @@ chaque livrable en temps réel. Sans Dataview, tout reste lisible : le statut es
 > *Option Mac/Linux avancée :* remplacer `CLAUDE.md` par un symlink
 > (`ln -s AGENTS.md CLAUDE.md`) — mais à éviter en distribution `.zip`.
 
-### Permissions (généré, transparent)
+### Permissions
 
 `./install.sh project` crée `.claude/settings.local.json` sous vos yeux. Ce fichier
 autorise l'agent à écrire dans `workspace/`, à lire `knowledge/`, et **interdit
 mécaniquement** toute modification de `templates/`. Il est local (git-ignoré) :
 chacun garde le sien, rien n'est imposé dans le repo partagé. Vous pouvez l'ouvrir,
 le lire, le modifier — ce n'est pas une boîte noire.
-
-

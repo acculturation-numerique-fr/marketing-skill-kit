@@ -9,7 +9,7 @@ description: >
   competitive positioning, problem framing, offer design, or GTM strategy.
 ---
 
-# Skill : Marketing Skill Kit (Orchestrateur)
+# Skill : Kit agentique d'analyse et de décision marketing (Orchestrateur)
 
 ## But
 Piloter l'utilisateur, étape par étape, à travers la méthodologie définie dans
