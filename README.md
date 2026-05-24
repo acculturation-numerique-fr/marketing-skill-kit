@@ -9,7 +9,33 @@
 [![Agent: Claude & Codex](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex-orange.svg)](#brancher-claude)
 [![Obsidian: Compatible](https://img.shields.io/badge/Obsidian-Compatible-purple.svg)](#couche-obsidian-optionnelle)
 
-Compatible **Claude** (Code, Skills, MCP) et **Codex**. Aucun code à écrire.
+---
+
+## Arborescence
+
+```text
+marketing-skill-kit/
+├── AGENTS.md          # Constitution de l'agent
+├── CLAUDE.md          # Point d'entrée pour Claude Code (importe AGENTS.md)
+├── README.md          # Ce fichier
+├── install.sh         # Script d'installation
+├── methodologie.yaml  # Séquence de la méthode
+├── templates/         # Modèles ADF vierges (protégés)
+├── knowledge/         # Vos sources pour le cas pratique
+├── workspace/         # Fichiers de travail actifs de vos livrables
+└── .agents/           # Moteur du skill (prompts et frameworks)
+```
+
+---
+
+## Comment ça marche
+
+| Dossier                   | Rôle & Pipeline de données                                                                   |
+| :------------------------ | :--------------------------------------------------------------------------------------------- |
+| [`knowledge/`](knowledge/) | **Input** — Vous y déposez vos documents de départ (chiffres, marché, notes brutes). |
+| [`templates/`](templates/) | **Modèles** — Les 5 livrables vierges au format ADF. Protégés en écriture.          |
+| [`workspace/`](workspace/) | **Output** — Vos 5 livrables stratégiques co-développés avec l'agent.                |
+| [`.agents/`](.agents/)     | **Moteur** — L'orchestrateur de la méthodologie et les configurations d'agents.        |
 
 ---
 
@@ -29,102 +55,41 @@ Pour rendre le skill disponible partout :
 
 ---
 
-## Arborescence
+## Initialisation
 
-Voici l'organisation des ressources du dépôt :
+1. **Préparer le terrain** : Déposez vos documents bruts (chiffres, marché, notes) dans [`knowledge/`](knowledge/).
+2. **Brancher l'agent IA** : Ouvrez le dépôt avec l'outil de votre choix :
+   - **Claude Code / Codex** : exécutez [`./install.sh`](install.sh) `user`, puis travaillez dans le repo.
+   - **Claude web (Pro/Team/Enterprise)** : poussez le repo sur GitHub privé, puis connectez-le via *Connectors*.
+   - **Claude Desktop** : ajoutez le chemin du repo au serveur MCP (`@modelcontextprotocol/server-filesystem`).
+3. **Démarrer la session** :
+   - **Claude Code** lit [`CLAUDE.md`](CLAUDE.md) (qui importe [`AGENTS.md`](AGENTS.md)). Ouvrez le repo et décrivez votre besoin (boot automatique).
+   - **Codex** lit [`AGENTS.md`](AGENTS.md) directement. Tapez **`$marketing-skill-kit`** pour forcer l'exécution de manière déterministe, ou laissez-le s'activer selon votre prompt.
+4. **Cadrer le projet** : Lancez la commande **`/init`**. L'agent analyse votre contexte et prépare les livrables.
+5. **Avancer et valider** : L'agent applique le framework requis et rédige de manière ciblée. Vous débloquez la suite en validant manuellement chaque étape (cases `- [ ]` → `- [x]`).
 
-```text
-marketing-skill-kit/
-├── AGENTS.md          # Constitution de l'agent
-├── CLAUDE.md          # Point d'entrée pour Claude Code (importe AGENTS.md)
-├── README.md          # Ce fichier
-├── install.sh         # Script d'installation
-├── methodologie.yaml  # Séquence de la méthode
-├── templates/         # Modèles ADF vierges (protégés)
-├── knowledge/         # Vos sources pour le cas pratique
-├── workspace/         # Fichiers de travail actifs de vos livrables
-└── .agents/           # Moteur du skill (prompts et frameworks)
-```
+> **Pourquoi deux fichiers racine ?** Claude Code ne lit pas [`AGENTS.md`](AGENTS.md) nativement (doc 2026) et Codex ne lit pas [`CLAUDE.md`](CLAUDE.md). Le [`CLAUDE.md`](CLAUDE.md) sert donc de pont (`@AGENTS.md`) pour garantir une source de vérité unique. L'option de symlink (`ln -s AGENTS.md CLAUDE.md`) est possible sur Mac/Linux, mais évitée ici pour garantir la compatibilité des `.zip`.
 
 ---
 
-## Comment ça marche
+## Principes d'ingénierie
 
-Le repo raconte une histoire en 4 temps :
+### Orchestration as Code
 
-| Dossier        | Rôle                                                                            |
-| :------------- | :------------------------------------------------------------------------------- |
-| `knowledge/` | **Input** — vous y déposez vos documents (entreprise, marché, annexes). |
-| `templates/` | **Modèles** — les 5 livrables vierges (on n'y touche pas).               |
-| `workspace/` | **Output** — vos 5 livrables remplis : le cas d'étude vivant.            |
-| `.agents/`   | **Moteur** — l'orchestrateur, les 6 rôles d'agent, les frameworks.       |
+Piloté par [`methodologie.yaml`](methodologie.yaml), le framework contraint l'IA à travers une logique déclarative. Il séquence 10 étapes strictes où l'agent adopte un rôle précis, avec des instructions systémiques et des permissions spécifiques. Cela garantit une exécution prévisible et évite la dérive conversationnelle.
 
-À la racine, 4 fichiers cadrent le tout : `README.md` (vous êtes ici),
-`AGENTS.md` (la constitution de l'agent), `methodologie.yaml` (la séquence,
-source de vérité unique) et `install.sh`.
+### Édition ciblée (Format ADF)
 
-## Jouer une session
+Le format **ADF** (détail dans [`.agents/skills/marketing-skill-kit/references/adf.md`](.agents/skills/marketing-skill-kit/references/adf.md)) fonctionne comme une API d'écriture. L'agent utilise des balises pseudo-XML (ex. `<identite>`) pour cibler ses modifications, à la manière d'une mutation locale ou d'un patch Git. Cette méthode évite la réécriture complète du fichier, optimise drastiquement la consommation de tokens et préserve l'intégrité de vos notes personnelles.
 
-1. Déposez vos documents dans `knowledge/`.
-2. Ouvrez le repo avec votre agent (Claude Code, Codex, ou Claude Desktop + MCP filesystem).
-3. Lancez **`/init`** : l'agent lit votre cas, dialogue, et initialise vos livrables.
-4. Avancez étape par étape. À chaque étape, l'agent **change de casquette**
-   (Market Intelligence, Brand Strategy…) et rédige dans le livrable concerné.
-5. Vous **validez** chaque étape en cochant les cases (`- [ ]` → `- [x]`).
-   Rien n'avance sans votre accord (logique *human-in-the-loop*).
+### Sandbox de sécurité
 
-Les 5 livrables produits : `ENTREPRISE`, `MARCHE`, `PROBLEME`, `SOLUTION`, `GTM`.
+Le script [`install.sh`](install.sh) génère un fichier de permissions local ([`.claude/settings.local.json`](.claude/settings.local.json)) qui interdit physiquement à l'IA d'éditer le dossier [`templates/`](templates/). Cette restriction au niveau du système de fichiers prévient toute altération accidentelle des modèles. De plus, l'utilisation de fichiers `.gitkeep` permet de démarrer sur un dépôt propre tout en versionnant vos propres données stratégiques.
 
----
+### Human in the Loop
 
-## Le format ADF
+Les cases de validation (`- [ ]`) agissent comme des variables booléennes de transition conditionnant la progression. Si un crochet reste vide, l'agent bloque logiciellement le passage à l'étape suivante, fonctionnant comme un système de "Merge Gate" (Pull Request). Ce mécanisme impose un alignement continu entre l'utilisateur et la machine. Vos commentaires textuels sont traités en priorité avant toute validation.
 
-Chaque livrable est un Markdown « actif » : un frontmatter qui suit l'état, des
-balises pour l'écriture ciblée, et une checklist de validation. C'est ce qui
-permet à l'agent et à vous d'éditer le **même document** sans vous marcher dessus.
-Détail : `.agents/skills/marketing-skill-kit/references/adf.md`.
+### Dashboard Obsidian
 
----
-
-## Couche Obsidian
-
-Le repo s'ouvre tel quel comme **vault Obsidian** — vos analyses restent en local,
-réutilisables d'une session à l'autre (votre « second cerveau »).
-
-Pour un **tableau de bord de progression** (`workspace/_DASHBOARD.md`), installez
-le plugin **Dataview** : *Paramètres → Modules complémentaires → Parcourir →
-« Dataview » → Installer → Activer*. Le dashboard affiche alors le statut de
-chaque livrable en temps réel. Sans Dataview, tout reste lisible : le statut est
-écrit dans le frontmatter de chaque fichier.
-
----
-
-## Brancher Claude
-
-- **Claude Code / Codex** : `./install.sh user`, puis travaillez dans le repo.
-- **Claude web (Pro/Team/Enterprise)** : poussez le repo sur GitHub privé, puis
-  connectez-le via *Connectors → GitHub* dans votre projet Claude.
-- **Claude Desktop** : ajoutez le chemin du repo au serveur MCP filesystem
-  (`@modelcontextprotocol/server-filesystem`).
-
-### Démarrer une session, selon l'outil
-
-- **Claude Code** lit `CLAUDE.md` à la racine, qui importe `AGENTS.md` (`@AGENTS.md`).
-  Le boot est automatique : ouvrez le repo et décrivez votre besoin.
-- **Codex** lit `AGENTS.md` directement. Pour un démarrage **déterministe** (utile en
-  démo devant un public), invoquez le skill explicitement : tapez **`$marketing-skill-kit`**.
-  Sinon, Codex le sélectionne automatiquement selon votre demande.
-
-> **Pourquoi deux fichiers racine ?** Claude Code ne lit pas `AGENTS.md` nativement
-> (vérifié, doc Anthropic 2026) ; Codex ne lit pas `CLAUDE.md`. Le `CLAUDE.md`
-> importe `AGENTS.md` : une seule source de vérité, deux portes d'entrée.
-> *Option Mac/Linux avancée :* remplacer `CLAUDE.md` par un symlink
-> (`ln -s AGENTS.md CLAUDE.md`) — mais à éviter en distribution `.zip`.
-
-### Permissions
-
-`./install.sh project` crée `.claude/settings.local.json` sous vos yeux. Ce fichier
-autorise l'agent à écrire dans `workspace/`, à lire `knowledge/`, et **interdit
-mécaniquement** toute modification de `templates/`. Il est local (git-ignoré) :
-chacun garde le sien, rien n'est imposé dans le repo partagé. Vous pouvez l'ouvrir,
-le lire, le modifier — ce n'est pas une boîte noire.
+Le projet est pensé pour s'intégrer nativement à **Obsidian**. Le système de fichiers sert de base de données Markdown. En ouvrant le dépôt dans Obsidian, le plugin **Dataview** requête les métadonnées YAML pour compiler un tableau de bord de suivi dynamique en temps réel ([`workspace/_DASHBOARD.md`](workspace/_DASHBOARD.md)), sans nécessiter la moindre ligne de code front-end. En l'absence d'Obsidian, la structure YAML reste parfaitement lisible.
