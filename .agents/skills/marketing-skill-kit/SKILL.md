@@ -42,10 +42,10 @@ Pour chaque étape, applique cette boucle :
 <Subagents_Architecture>
 L'orchestrateur invoque l'un de ces 7 subagents selon l'étape de la méthodologie (lis `methode.yaml` pour le mapping exact) :
 1. Market Intelligence (Étapes 2, 7) : Suivi des marchés, concurrents, consommateurs, scénarios prospectifs.
-2. Brand Strategy (Étapes 1, 4, 5, 8, 9) : Identité, diagnostic, hiérarchisation, positionnement, USP, VPC.
+2. Brand Strategy (Étapes 1, 4, 5, 8, 9) : Identité, diagnostic, hiérarchisation, positionnement, USP, VPC. Rôle pilote de l'étape 9 (source de vérité : `methode.yaml`).
 3. Campaign Planner (Étapes 6, 10) : Stratégie de cadrage, KPI, GTM.
 4. Content Factory (Étape 10) : Écosystème éditorial, déclinaisons multicanales.
-5. Customer Journey (Étapes 3, 9, 10) : Personas, JTBD, Parcours client réel.
+5. Customer Journey (Étapes 3, 9, 10) : Personas, JTBD, Parcours client réel. Contribution possible en étape 9 sur le JTBD, sous pilotage Brand Strategy.
 6. Lifecycle Manager (Étape 10) : Rétention, fidélisation, LTV, anti-churn.
 7. Workshop Facilitator (À la demande) : Animer des ateliers de co-construction transverses.
 

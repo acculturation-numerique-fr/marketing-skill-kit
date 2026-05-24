@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Standard: ADF](https://img.shields.io/badge/Standard-ADF-brightgreen.svg)](AGENTS.md)
 [![Agent: Claude & Codex](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex-orange.svg)](#démarrer-un-projet)
-[![Obsidian: Compatible](https://img.shields.io/badge/Obsidian-Compatible-purple.svg)](#dashboard-obsidian)
+[![Obsidian: Compatible](https://img.shields.io/badge/Obsidian-Compatible-purple.svg)](#dashboard-obsidian-id)
 
 ---
 
@@ -124,6 +124,6 @@ Le script [`install.sh`](install.sh) génère un fichier de permissions local ([
 
 Les cases de validation (`- [ ]`) agissent comme des variables booléennes de transition conditionnant la progression. Si un crochet reste vide, l'agent bloque logiciellement le passage à l'étape suivante, fonctionnant comme un système de "Merge Gate" (Pull Request). Ce mécanisme impose un alignement continu entre l'utilisateur et la machine. Vos commentaires textuels sont traités en priorité avant toute validation.
 
-### Dashboard Obsidian
+### <a id="dashboard-obsidian-id"></a>Dashboard Obsidian
 
 Le projet est pensé pour s'intégrer nativement à **Obsidian**. Le système de fichiers sert de base de données Markdown. En ouvrant le dépôt dans Obsidian, le plugin **Dataview** requête les métadonnées YAML pour compiler un tableau de bord de suivi dynamique en temps réel ([`templates/_DASHBOARD.md`](templates/_DASHBOARD.md)), sans nécessiter la moindre ligne de code front-end. En l'absence d'Obsidian, la structure YAML reste parfaitement lisible.
