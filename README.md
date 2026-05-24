@@ -11,19 +11,34 @@
 
 ---
 
-## Arborescence
+## Arborescence du projet
 
+**1. Structure racine (Espace de travail utilisateur)**
 ```text
 marketing-skill-kit/
 ├── AGENTS.md          # Constitution de l'agent
 ├── CLAUDE.md          # Point d'entrée pour Claude Code (importe AGENTS.md)
 ├── README.md          # Ce fichier
 ├── install.sh         # Script d'installation
-├── methode.yaml       # Séquence de la méthode
+├── methode.yaml       # Séquence de la méthode (Source de vérité)
 ├── templates/         # Modèles ADF vierges (protégés)
 ├── knowledge/         # Vos sources pour le cas pratique
 ├── workspace/         # Fichiers de travail actifs de vos livrables
 └── .agents/           # Moteur du skill (orchestrateur et subagents)
+```
+
+**2. Architecture Agentique (Le "Cerveau" dans `.agents/`)**
+```text
+.agents/skills/marketing-skill-kit/
+├── SKILL.md                          # Orchestrateur (pilote les étapes)
+└── subagents/                        # Les 7 experts mobilisés à la demande
+    ├── brand-strategy/
+    │   ├── SKILL.md                  # Comportement (Prompt Système XML)
+    │   └── methode.yaml              # Données expertes (Frameworks)
+    ├── campaign-planner/
+    │   ├── SKILL.md
+    │   └── methode.yaml
+    └── ... (market-intelligence, customer-journey, etc.)
 ```
 
 ---
