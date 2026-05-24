@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Standard: ADF](https://img.shields.io/badge/Standard-ADF-brightgreen.svg)](AGENTS.md)
-[![Agent: Claude & Codex](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex-orange.svg)](#démarrer-un-projet-workflow)
+[![Agent: Claude & Codex](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex-orange.svg)](#démarrer-un-projet)
 [![Obsidian: Compatible](https://img.shields.io/badge/Obsidian-Compatible-purple.svg)](#dashboard-obsidian)
 
 ---
@@ -20,7 +20,6 @@ marketing-skill-kit/
 ├── CLAUDE.md          # Point d'entrée pour Claude Code (importe AGENTS.md)
 ├── README.md          # Ce fichier
 ├── install.sh         # Script d'installation
-├── .github/workflows/ # Vérifications automatiques (CI)
 ├── methode.yaml       # Séquence de la méthode (Source de vérité)
 ├── templates/         # Modèles ADF vierges (protégés)
 ├── knowledge/         # Vos sources pour le cas pratique
@@ -119,7 +118,7 @@ Le format **ADF** (détail dans [`AGENTS.md`](AGENTS.md)) fonctionne comme une A
 
 ### Sandbox de sécurité
 
-Le script [`install.sh`](install.sh) génère un fichier de permissions local ([`.claude/settings.local.json`](.claude/settings.local.json)) qui interdit physiquement à l'IA d'éditer le dossier [`templates/`](templates/). Cette restriction au niveau du système de fichiers prévient toute altération accidentelle des modèles. De plus, l'utilisation de fichiers `.gitkeep` permet de démarrer sur un dépôt propre tout en versionnant vos propres données stratégiques.
+Le script [`install.sh`](install.sh) génère un fichier de permissions local ([`.claude/settings.local.json`](.claude/settings.local.json)) qui interdit physiquement à l'IA d'éditer le dossier [`templates/`](templates/). Cette restriction au niveau du système de fichiers prévient toute altération accidentelle des modèles, tout en gardant vos données projet versionnables et séparées.
 
 ### Human in the Loop
 
