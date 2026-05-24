@@ -5,7 +5,7 @@
 > 5 livrables stratégiques — du cadrage au go-to-market.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Standard: ADF](https://img.shields.io/badge/Standard-ADF-brightgreen.svg)](AGENTS.md#format-adf-agentic-document-format)
+[![Standard: ADF](https://img.shields.io/badge/Standard-ADF-brightgreen.svg)](AGENTS.md)
 [![Agent: Claude & Codex](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex-orange.svg)](#démarrer-un-projet-workflow)
 [![Obsidian: Compatible](https://img.shields.io/badge/Obsidian-Compatible-purple.svg)](#dashboard-obsidian)
 
@@ -20,6 +20,7 @@ marketing-skill-kit/
 ├── CLAUDE.md          # Point d'entrée pour Claude Code (importe AGENTS.md)
 ├── README.md          # Ce fichier
 ├── install.sh         # Script d'installation
+├── .github/workflows/ # Vérifications automatiques (CI)
 ├── methode.yaml       # Séquence de la méthode (Source de vérité)
 ├── templates/         # Modèles ADF vierges (protégés)
 ├── knowledge/         # Vos sources pour le cas pratique
@@ -114,7 +115,7 @@ Piloté par [`methode.yaml`](methode.yaml), le framework contraint l'IA à trave
 
 ### Édition ciblée (Format ADF)
 
-Le format **ADF** (détail dans [`AGENTS.md`](AGENTS.md#format-adf-agentic-document-format)) fonctionne comme une API d'écriture. L'agent utilise des balises pseudo-XML (ex. `<identite>`) pour cibler ses modifications, à la manière d'une mutation locale ou d'un patch Git. Cette méthode évite la réécriture complète du fichier, optimise drastiquement la consommation de tokens et préserve l'intégrité de vos notes personnelles.
+Le format **ADF** (détail dans [`AGENTS.md`](AGENTS.md)) fonctionne comme une API d'écriture. L'agent utilise des balises pseudo-XML (ex. `<identite>`) pour cibler ses modifications, à la manière d'une mutation locale ou d'un patch Git. Cette méthode évite la réécriture complète du fichier, optimise drastiquement la consommation de tokens et préserve l'intégrité de vos notes personnelles.
 
 ### Sandbox de sécurité
 
