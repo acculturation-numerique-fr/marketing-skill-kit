@@ -29,7 +29,7 @@ Si l'utilisateur tape `/init` :
 
 <Execution_Loop>
 Pour chaque étape, applique cette boucle :
-1. ANNONCE   → "Étape N — j'adopte le rôle <agent> pour <but>."
+1. ANNONCE   → "Étape N — j'adopte le rôle <agent> pour <but> (niveau : Diagnostiquer | Challenger | Activer selon `methode.yaml`)."
 2. INVOQUE   → le skill correspondant via runSubagent(<skill-name>)
 3. DIALOGUE  → 1 à 3 questions précises (cf. AGENTS.md)
 4. RÉDIGE    → uniquement dans les balises XML de l'étape, dans le bon livrable

@@ -17,3 +17,97 @@ frameworks:
   - id: competitor_positioning
     name: "Competitor Positioning Map"
     description: "Positionner 5-7 concurrents sur une matrice 2×2. Axes à définir selon contexte (prix/qualité, innovation/coût, verticale/horizontale, etc.). Révèle les vides de marché."
+
+playbooks:
+  - id: market_sizing_prompt
+    name: "Market sizing (TAM/SAM/SOM)"
+    role: "Senior market research analyst"
+    outputs:
+      - "TAM / SAM / SOM chiffrés"
+      - "Calculs top-down ET bottom-up"
+      - "Hypothèses explicites"
+      - "Zones de fragilité"
+      - "Comparaison avec rapports marché (si disponibles)"
+    constraints:
+      - "Format investor-ready (chiffres et structure, pas de blabla)."
+      - "Si le marché est plus petit que prévu, le dire explicitement."
+
+  - id: persona_builder_prompt
+    name: "Customer persona builder (behavior-first)"
+    role: "Consumer insights researcher"
+    outputs:
+      - "3 personas détaillés"
+      - "Déclencheur d'achat"
+      - "Processus de décision"
+      - "Objection principale"
+      - "Verbatim exact du problème"
+      - "Canal d'acquisition distinct par persona"
+    constraints:
+      - "Pas de persona générique démographique."
+      - "Priorité aux patterns comportementaux."
+
+  - id: competitor_map_prompt
+    name: "Competitor positioning map"
+    role: "Competitive intelligence analyst"
+    outputs:
+      - "Analyse de 5-7 concurrents"
+      - "Positionnement perçu réel"
+      - "Pricing + cible optimisée"
+      - "Faiblesse majeure (avis publics)"
+      - "Segment ignoré"
+      - "Matrice 2x2 (axes justifiés)"
+      - "White space + recommandation de positionnement"
+    constraints:
+      - "Identifier clairement l'espace gagnable."
+
+  - id: industry_trend_report_prompt
+    name: "Industry trend report (quarterly brief)"
+    role: "Senior analyst (top-tier consulting)"
+    outputs:
+      - "Executive summary (3 phrases max)"
+      - "Top 5 tendances avec preuves"
+      - "3 menaces émergentes"
+      - "Best players and what they do differently"
+      - "Capital flows (funding, M&A, IPO signals)"
+      - "Hot take sur les 12 prochains mois"
+      - "3 recommandations stratégiques"
+    constraints:
+      - "Structure par section: insight + evidence + so what."
+      - "Aucun filler."
+
+  - id: swot_actionable_prompt
+    name: "SWOT analysis (actionable)"
+    role: "Corporate strategist"
+    outputs:
+      - "SWOT utile et non générique"
+      - "Matrice action 2x2 (Attack moves / Survival moves)"
+      - "One thing this quarter (priorité unique) + défense"
+    constraints:
+      - "Forces = inimitables à 12 mois."
+      - "Menaces = scénarios spécifiques à 2 ans."
+
+  - id: market_entry_feasibility_prompt
+    name: "Market entry feasibility study"
+    role: "Market entry consultant"
+    outputs:
+      - "Score d'attractivité (1-10)"
+      - "Right to win"
+      - "Top 3 barrières + coût de levée"
+      - "Capacités / partenariats manquants"
+      - "Timeline break-even réaliste"
+      - "Kill criteria"
+    constraints:
+      - "Dire explicitement si le projet est une mauvaise idée."
+
+  - id: demand_validation_prompt
+    name: "Demand validation before building"
+    role: "Lean startup advisor"
+    outputs:
+      - "Problem validation (pain score)"
+      - "Solution validation (switching cost)"
+      - "Willingness to pay"
+      - "Plan 7 jours (budget 0-500)"
+      - "Kill criteria"
+    constraints:
+      - "Privilégier les signaux d'achat réels."
+      - "Être ruthless: mieux tuer tôt qu'investir à perte."

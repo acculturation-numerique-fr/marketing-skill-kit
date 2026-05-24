@@ -167,3 +167,34 @@ frameworks:
     category: "Méthodes créatives de décision"
     description: "Alterner 3 postures : Rêveur (visionnaire), Réaliste (implémentation), Critique (risques)."
     trigger: "Arbitrer entre innovation et pragmatisme."
+
+playbooks:
+  - id: rolestorming_canonique
+    name: "Brainstorm Rolestorm (version canonique)"
+    inputs_requis:
+      - "Audience cible (démographie, psychographie, problèmes)"
+      - "Objectif (achat, inscription, partage, engagement, etc.)"
+      - "Problème / défi spécifique"
+      - "Contraintes (format, SEO, sujets à éviter, contexte)"
+    roles_suggeres:
+      - "Client insatisfait"
+      - "Expert visionnaire"
+      - "Concurrent audacieux"
+      - "Collaborateur interne sceptique"
+      - "Investisseur exigeant"
+      - "Personnage historique"
+      - "Figure d'autorité du secteur"
+    questions_animation_par_role:
+      - "Que ferait-elle dans cette situation ?"
+      - "Quelles seraient ses premières actions ?"
+      - "Quels principes ou valeurs la guideraient ?"
+      - "Quelle solution innovante proposerait-elle ?"
+    sorties_attendues:
+      - "Idées créatives par rôle"
+      - "Classement par pertinence (applicabilité x impact)"
+      - "Synthèse des meilleures idées"
+      - "Question de clôture pour ajustements"
+    contraintes:
+      - "Idées spécifiques et actionnables"
+      - "Ton moyennement décontracté et professionnel"
+      - "Aucune répétition entre rôles, originalité obligatoire"

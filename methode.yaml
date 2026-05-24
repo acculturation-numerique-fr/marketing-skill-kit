@@ -19,6 +19,125 @@ description: >
   logique de production de livrables ADF validés en HITL.
 
 # -----------------------------------------------------------------------------
+#  Méta-cadre transversal (Analyse → Décision → Action)
+# -----------------------------------------------------------------------------
+meta_cadre_analyse_action:
+  objectif: >
+    Transformer n'importe quel contenu en décisions, actions et impacts.
+  niveaux:
+    - niveau: "1"
+      nom: "Diagnostiquer"
+      finalite: "Comprendre et structurer la valeur."
+      blocs:
+        - id: "1.1"
+          intitule: "Enjeux stratégiques"
+          question_cle: "Qu'est-ce qui compte vraiment ?"
+          livrable_attendu: "Insights + priorités"
+        - id: "1.2"
+          intitule: "Principes clés"
+          question_cle: "Quelles sont les logiques sous-jacentes ?"
+          livrable_attendu: "Modèle structuré"
+        - id: "1.3"
+          intitule: "Hypothèses cachées"
+          question_cle: "Qu'est-ce qui est implicite ou biaisé ?"
+          livrable_attendu: "Risques + angles morts"
+    - niveau: "2"
+      nom: "Challenger"
+      finalite: "Enrichir et différencier."
+      blocs:
+        - id: "2.1"
+          intitule: "Points de vue concurrents"
+          question_cle: "Quelles alternatives existent ?"
+          livrable_attendu: "Comparaison structurée"
+        - id: "2.2"
+          intitule: "Insights à contre-courant"
+          question_cle: "Qu'est-ce qui va contre la norme ?"
+          livrable_attendu: "Idées différenciantes"
+    - niveau: "3"
+      nom: "Activer"
+      finalite: "Transformer en résultats concrets."
+      blocs:
+        - id: "3.1"
+          intitule: "Plan d'action"
+          question_cle: "Que faut-il faire concrètement ?"
+          livrable_attendu: "Roadmap opérationnelle"
+        - id: "3.2"
+          intitule: "Adaptation métier"
+          question_cle: "Pour qui est-ce utile ?"
+          livrable_attendu: "Version ciblée"
+        - id: "3.3"
+          intitule: "Cadre pédagogique"
+          question_cle: "Comment transmettre ?"
+          livrable_attendu: "Structure de formation"
+        - id: "3.4"
+          intitule: "Influence"
+          question_cle: "Comment convaincre ?"
+          livrable_attendu: "Message persuasif"
+
+application_par_phase:
+  cadrage_problematique:
+    etapes: ["1", "2", "3", "4", "5", "6"]
+    niveau_dominant: "Diagnostiquer"
+  definition_solution:
+    etapes: ["7", "8", "9"]
+    niveau_dominant: "Challenger"
+  go_to_market:
+    etapes: ["10"]
+    niveau_dominant: "Activer"
+
+# -----------------------------------------------------------------------------
+#  Mapping explicite des playbooks "Market Research" aux étapes
+# -----------------------------------------------------------------------------
+market_research_mapping:
+  "2":
+    objectif: "Analyse du marché (base factuelle externe)"
+    playbooks:
+      - "market_sizing_prompt"
+      - "competitor_map_prompt"
+      - "industry_trend_report_prompt"
+  "3":
+    objectif: "Hiérarchisation des cibles (personas actionnables)"
+    playbooks:
+      - "persona_builder_prompt"
+  "5":
+    objectif: "Diagnostic spécifique de l'offre (pression concurrentielle)"
+    playbooks:
+      - "swot_actionable_prompt"
+      - "competitor_map_prompt"
+  "7":
+    objectif: "Scénarios prospectifs (menaces/opportunités futures)"
+    playbooks:
+      - "industry_trend_report_prompt"
+      - "market_entry_feasibility_prompt"
+  "8":
+    objectif: "Hiérarchisation des solutions (faisabilité business)"
+    playbooks:
+      - "market_entry_feasibility_prompt"
+      - "demand_validation_prompt"
+  "9":
+    objectif: "Validation de solution (go/no-go explicite)"
+    playbooks:
+      - "demand_validation_prompt"
+      - "swot_actionable_prompt"
+
+# -----------------------------------------------------------------------------
+#  Ateliers transverses (Workshop Facilitator, à la demande)
+# -----------------------------------------------------------------------------
+workshop_mapping:
+  "7":
+    usage_recommande: "Rolestorming pour élargir les scénarios prospectifs."
+    playbook: "rolestorming_canonique"
+  "8":
+    usage_recommande: "Rolestorming pour générer des options avant priorisation."
+    playbook: "rolestorming_canonique"
+  "9":
+    usage_recommande: "Pré-mortem / contre-arguments pour challenger la solution retenue."
+    playbook: "rolestorming_canonique"
+  "10":
+    usage_recommande: "Idéation de messages et leviers d'activation différenciants."
+    playbook: "rolestorming_canonique"
+
+# -----------------------------------------------------------------------------
 #  Commandes que l'utilisateur peut lancer dans le chat
 # -----------------------------------------------------------------------------
 commandes:
@@ -27,6 +146,39 @@ commandes:
     l'utilisateur pour cadrer son cas, puis copie templates/ -> workspace/.
   "/next": "Passe à l'étape suivante une fois la checklist HITL validée."
   "/status": "Affiche l'étape courante et le statut de chaque livrable."
+  "/mode standard": "Mode par défaut : parcours court, orienté exécution."
+  "/mode approfondi": >
+    Active une couche optionnelle d'analyses avancées (sans changer les 10 étapes).
+
+# -----------------------------------------------------------------------------
+#  Mode d'exploration méthodologique
+# -----------------------------------------------------------------------------
+mode_exploration:
+  valeur_par_defaut: "standard" # standard | approfondi
+  principe: >
+    Le mode standard conserve une exécution légère et pédagogique.
+    Le mode approfondi ajoute des analyses optionnelles à certaines étapes,
+    sans modifier la séquence canonique des 10 étapes ni les livrables ADF.
+
+approfondissement_par_etape:
+  "1":
+    methodes: ["Chaîne de valeur (niveau avancé)", "Matrice pouvoir/intérêt des parties prenantes", "Modèle d'Ashridge"]
+    sortie_attendue: "Compléments de diagnostic interne et gouvernance des parties prenantes."
+  "2":
+    methodes: ["TAM/SAM/SOM", "Matrice BCG (si portefeuille multi-offres)", "Matrice McKinsey/ADL (si données suffisantes)"]
+    sortie_attendue: "Qualification du potentiel marché et arbitrages de portefeuille."
+  "6":
+    methodes: ["Arbre de décision", "Analyse coût-bénéfice", "OODA Loop (version opérationnelle)"]
+    sortie_attendue: "Problématique cadrée avec options de décision comparées."
+  "8":
+    methodes: ["Analyse multicritères pondérée", "AHP (version simplifiée)"]
+    sortie_attendue: "Priorisation robuste et explicitement justifiée des options."
+  "9":
+    methodes: ["Pré-mortem approfondi", "Delphi léger (si plusieurs décideurs)", "Monte Carlo simplifié (sensibilité des hypothèses)"]
+    sortie_attendue: "Décision consolidée avec gestion explicite des risques."
+  "10":
+    methodes: ["Ansoff", "Théorie des contraintes (TOC)", "Set-Based Design (variantes GTM)"]
+    sortie_attendue: "GTM renforcé avec options de croissance et arbitrages d'exécution."
 
 # -----------------------------------------------------------------------------
 #  Livrables (les 5 documents ADF du workspace)

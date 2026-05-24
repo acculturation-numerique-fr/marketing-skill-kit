@@ -55,6 +55,17 @@ marketing-skill-kit/
 | [`.agents/`](.agents/)     | **Moteur** — L'orchestrateur de la méthodologie et les configurations d'agents.        |
 ---
 
+## Modes d'analyse
+
+Le kit propose deux niveaux de profondeur méthodologique (déclarés dans [`methode.yaml`](methode.yaml)) :
+
+- **`standard`** (par défaut) : parcours court, orienté exécution et pédagogie.
+- **`approfondi`** (optionnel) : ajoute des analyses avancées (ex. Ansoff, AHP simplifié, Delphi léger, Monte Carlo simplifié) sur certaines étapes, sans changer la séquence des 10 étapes.
+
+Commandes disponibles :
+- `/mode standard`
+- `/mode approfondi`
+
 ## Flux de données
 
 
