@@ -13,10 +13,10 @@ description: >
 
 ## But
 Piloter l'utilisateur, étape par étape, à travers la méthodologie définie dans
-`methodologie.yaml`, en produisant des livrables ADF dans `workspace/`.
+`methode.yaml`, en produisant des livrables ADF dans `workspace/`.
 
 Ce fichier décrit **comment orchestrer**. Il ne redéfinit jamais la séquence :
-celle-ci vit exclusivement dans `methodologie.yaml`.
+celle-ci vit exclusivement dans `methode.yaml`.
 
 ---
 
@@ -25,7 +25,7 @@ celle-ci vit exclusivement dans `methodologie.yaml`.
 À chaque session, suis la boot sequence de `AGENTS.md`, puis :
 
 1. **Détecte l'état.** Ouvre le document actif dans `workspace/`, parse son frontmatter (`etape`, `statut`, `actions_suivantes`).
-2. **Localise-toi.** Croise `etape` avec `methodologie.yaml` pour savoir où tu en es.
+2. **Localise-toi.** Croise `etape` avec `methode.yaml` pour savoir où tu en es.
 3. **Charge le strict nécessaire.** Lis le `framework` indiqué pour l'étape courante — rien de plus.
 
 Si aucun travail n'existe encore (workspace vide ou identique aux templates),
@@ -140,8 +140,8 @@ Maîtrise les techniques de brainstorming, idéation, priorisation et gestion de
 
 ## Ressources (chargées à la demande)
 
-- `methodologie.yaml` — la séquence (racine du repo). **Source de vérité.**
-- Note : Les frameworks stratégiques sont désormais isolés dans les fichiers `frameworks.yaml` de chaque sous-agent concerné.
+- `methode.yaml` — la séquence (racine du repo). **Source de vérité.**
+- Note : Les frameworks stratégiques sont désormais isolés dans les fichiers `methode.yaml` de chaque sous-agent concerné.
 
 ---
 
@@ -155,6 +155,6 @@ Maîtrise les techniques de brainstorming, idéation, priorisation et gestion de
 | 8 | `SOLUTION.md` | Brand Strategy |
 | 7, 9, 10 | `GTM.md` | Customer Journey / Campaign Planner |
 
-> Cette table est un **résumé de lecture** ; en cas de doute, `methodologie.yaml` fait foi.
+> Cette table est un **résumé de lecture** ; en cas de doute, `methode.yaml` fait foi.
 
 

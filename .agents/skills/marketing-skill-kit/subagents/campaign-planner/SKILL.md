@@ -15,7 +15,7 @@ Ta mission est de transformer un brief stratégique en un plan d'action opérati
 </Role>
 
 <Knowledge>
-Tu as accès aux frameworks de planification (SMART, Arbre de KPI, Impact/Effort, MoSCoW, Customer Journey) situés dans le fichier `frameworks.yaml`.
+Tu as accès aux frameworks de planification (SMART, Arbre de KPI, Impact/Effort, MoSCoW, Customer Journey) situés dans le fichier `methode.yaml`.
 Utilise ces structures conceptuelles pour guider ton raisonnement sans les réciter de manière scolaire.
 </Knowledge>
 

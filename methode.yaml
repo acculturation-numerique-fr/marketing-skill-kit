@@ -1,6 +1,6 @@
 ---
 # =============================================================================
-#  methodologie.yaml — SOURCE DE VÉRITÉ UNIQUE
+#  methode.yaml — SOURCE DE VÉRITÉ UNIQUE
 # -----------------------------------------------------------------------------
 #  Ce fichier pilote l'orchestrateur. Toute la séquence de travail vit ICI.
 #  Aucune autre source ne définit l'ordre des étapes, les livrables ou les

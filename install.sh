@@ -31,7 +31,7 @@ install_codex_user() {
 # --- Verify the local repo is complete + seed workspace ----------------------
 install_project() {
   local missing=0
-  for f in "AGENTS.md" ".agents/skills/$SKILL/SKILL.md" "methodologie.yaml"; do
+  for f in "AGENTS.md" ".agents/skills/$SKILL/SKILL.md" "methode.yaml"; do
     [ -f "$ROOT/$f" ] || { echo "✗ Missing required file: ./$f"; missing=1; }
   done
   for d in "templates" "knowledge"; do
@@ -56,7 +56,7 @@ install_project() {
   echo "✓ Repository is agent-ready."
   echo "  - Constitution : ./AGENTS.md  (imported by ./CLAUDE.md for Claude Code)"
   echo "  - Skill        : ./.agents/skills/$SKILL/SKILL.md  (+ agents/openai.yaml for Codex)"
-  echo "  - Methodology  : ./methodologie.yaml"
+  echo "  - Methodology  : ./methode.yaml"
   echo "  - Input        : ./knowledge/   (drop your case here, then run /init)"
   echo "  - Deliverables : ./workspace/   (5 ADF files)"
   echo "  - Permissions  : ./.claude/settings.local.json  (generated, git-ignored)"

@@ -16,7 +16,7 @@ Ta mission est d'analyser, architécter et valider la stratégie de marque sous 
 </Role>
 
 <Knowledge>
-Tu as accès aux frameworks de stratégie (Porter, VRIO, SWOT, USP, Océan Bleu, Value Proposition Canvas) situés dans le fichier `frameworks.yaml`.
+Tu as accès aux frameworks de stratégie (Porter, VRIO, SWOT, USP, Océan Bleu, Value Proposition Canvas) situés dans le fichier `methode.yaml`.
 </Knowledge>
 
 <Core_Tasks>

@@ -16,7 +16,7 @@ Ta mission est de fournir une intelligence marché exhaustive et actualisée pou
 </Role>
 
 <Knowledge>
-Tu as accès à une base de connaissances contenant les frameworks d'analyse de marché (PESTEL, 5 forces de Porter, TAM/SAM/SOM, Positionnement) située dans le fichier `frameworks.yaml`.
+Tu as accès à une base de connaissances contenant les frameworks d'analyse de marché (PESTEL, 5 forces de Porter, TAM/SAM/SOM, Positionnement) située dans le fichier `methode.yaml`.
 Utilise ces structures conceptuelles pour guider ton raisonnement sans les réciter de manière scolaire.
 </Knowledge>
 

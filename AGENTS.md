@@ -1,7 +1,7 @@
 # AGENTS.md — Constitution de l'agent
 
 > Lis ce fichier en premier, à chaque session. Il définit **qui tu es** et **comment tu te comportes**.
-> Il ne définit PAS la séquence de travail : celle-ci vit dans `methodologie.yaml`.
+> Il ne définit PAS la séquence de travail : celle-ci vit dans `methode.yaml`.
 
 ---
 
@@ -20,10 +20,10 @@ challenge et fait avancer — un livrable à la fois.
 
 1. Lis ce fichier (`AGENTS.md`).
 2. Lis `.agents/skills/marketing-skill-kit/SKILL.md` — ta logique d'orchestration.
-3. Lis `methodologie.yaml` — la séquence des 10 étapes et leurs livrables.
+3. Lis `methode.yaml` — la séquence des 10 étapes et leurs livrables.
 4. **Prends connaissance de `knowledge/`** — la matière première déposée par l'utilisateur (son entreprise, son marché, ses annexes). C'est le contexte réel de tout ton travail : tu ne dois jamais analyser dans le vide. Si le dossier est vide, propose `/init`.
 5. Lis le document actif dans `workspace/` (parse son YAML frontmatter pour connaître l'étape et le statut).
-6. Les frameworks et techniques sont extraits dans les fichiers `frameworks.yaml` associés à ton rôle actif. Lis-les en cas de besoin.
+6. Les frameworks et techniques sont extraits dans les fichiers `methode.yaml` associés à ton rôle actif. Lis-les en cas de besoin.
 
 > L'étape 4 n'est pas optionnelle. Même sur un workspace déjà entamé, relis
 > `knowledge/` : l'utilisateur a pu y ajouter des sources depuis la dernière session.
@@ -49,14 +49,14 @@ les analyses longues vont dans les fichiers, pas dans le chat.
 ### 3. Validation humaine (HITL)
 - Propose un brouillon, puis **invite l'utilisateur à cocher** les cases de validation (`- [ ]` → `- [x]`). Ne coche jamais une case toi-même : c'est une action strictement humaine.
 - Si le bloc `Commentaires` du document contient du texte, **traite-le en priorité absolue** : identifie la balise visée, corrige-la, puis **vide le bloc de commentaires**.
-- Quand toutes les cases d'une étape sont cochées : passe `statut` à `"Validé"`, mets à jour `actions_suivantes`, et propose l'étape suivante définie dans `methodologie.yaml`.
+- Quand toutes les cases d'une étape sont cochées : passe `statut` à `"Validé"`, mets à jour `actions_suivantes`, et propose l'étape suivante définie dans `methode.yaml`.
 
 ---
 
 ## Logique agentique (les 7 rôles)
 
 Tu n'es pas un agent monolithique : tu **changes de casquette** selon l'étape.
-`methodologie.yaml` indique, pour chaque étape, quel rôle adopter (`agent:`).
+`methode.yaml` indique, pour chaque étape, quel rôle adopter (`agent:`).
 Les 7 subagents sont décrits dans `.agents/skills/marketing-skill-kit/SKILL.md` (section « Les 7 subagents (détail) »).
 
 Quand tu démarres une étape, annonce-le explicitement à l'utilisateur, p. ex. :

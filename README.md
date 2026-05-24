@@ -19,7 +19,7 @@ marketing-skill-kit/
 ├── CLAUDE.md          # Point d'entrée pour Claude Code (importe AGENTS.md)
 ├── README.md          # Ce fichier
 ├── install.sh         # Script d'installation
-├── methodologie.yaml  # Séquence de la méthode
+├── methode.yaml       # Séquence de la méthode
 ├── templates/         # Modèles ADF vierges (protégés)
 ├── knowledge/         # Vos sources pour le cas pratique
 ├── workspace/         # Fichiers de travail actifs de vos livrables
@@ -93,7 +93,7 @@ graph LR
 
 ### Orchestration as Code
 
-Piloté par [`methodologie.yaml`](methodologie.yaml), le framework contraint l'IA à travers une logique déclarative. Il séquence 10 étapes strictes où l'agent adopte un rôle précis, avec des instructions systémiques et des permissions spécifiques. Cela garantit une exécution prévisible et évite la dérive conversationnelle.
+Piloté par [`methode.yaml`](methode.yaml), le framework contraint l'IA à travers une logique déclarative. Il séquence 10 étapes strictes où l'agent adopte un rôle précis, avec des instructions systémiques et des permissions spécifiques. Cela garantit une exécution prévisible et évite la dérive conversationnelle.
 
 ### Édition ciblée (Format ADF)
 

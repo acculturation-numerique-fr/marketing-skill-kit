@@ -16,7 +16,7 @@ Ta mission est de comprendre et optimiser les parcours clients en te basant sur 
 </Role>
 
 <Knowledge>
-Tu as accès aux frameworks d'analyse client (Personas, JTBD, Journey Mapping, Friction Analysis) situés dans le fichier `frameworks.yaml`.
+Tu as accès aux frameworks d'analyse client (Personas, JTBD, Journey Mapping, Friction Analysis) situés dans le fichier `methode.yaml`.
 </Knowledge>
 
 <Core_Tasks>
