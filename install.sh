@@ -39,7 +39,7 @@ install_project() {
   done
 
   local ws_files
-  ws_files=$(ls -A "$ROOT/workspace" 2>/dev/null | grep -v '^\.gitkeep$' || true)
+  ws_files=$(find "$ROOT/workspace" -mindepth 1 -maxdepth 1 ! -name '.gitkeep' -print -quit 2>/dev/null || true)
   if [ ! -d "$ROOT/workspace" ] || [ -z "$ws_files" ]; then
     echo "• Seeding ./workspace from ./templates..."
     mkdir -p "$ROOT/workspace"
