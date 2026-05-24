@@ -55,17 +55,6 @@ marketing-skill-kit/
 | [`.agents/`](.agents/)     | **Moteur** — L'orchestrateur de la méthodologie et les configurations d'agents.        |
 ---
 
-## Modes d'analyse
-
-Le kit propose deux niveaux de profondeur méthodologique (déclarés dans [`methode.yaml`](methode.yaml)) :
-
-- **`standard`** (par défaut) : parcours court, orienté exécution et pédagogie.
-- **`approfondi`** (optionnel) : ajoute des analyses avancées (ex. Ansoff, AHP simplifié, Delphi léger, Monte Carlo simplifié) sur certaines étapes, sans changer la séquence des 10 étapes.
-
-Commandes disponibles :
-- `/mode standard`
-- `/mode approfondi`
-
 ## Flux de données
 
 
@@ -123,6 +112,14 @@ graph LR
 
 Piloté par [`methode.yaml`](methode.yaml), le framework contraint l'IA à travers une logique déclarative. Il séquence 10 étapes strictes où l'agent adopte un rôle précis, avec des instructions systémiques et des permissions spécifiques. Cela garantit une exécution prévisible et évite la dérive conversationnelle.
 
+Le kit propose deux niveaux de profondeur méthodologique (déclarés dans [`methode.yaml`](methode.yaml)) :
+- **`standard`** (par défaut) : parcours court, orienté exécution et pédagogie.
+- **`approfondi`** (optionnel) : ajoute des analyses avancées (ex. Ansoff, AHP simplifié, Delphi léger, Monte Carlo simplifié) sur certaines étapes, sans changer la séquence des 10 étapes.
+
+Commandes disponibles :
+- `/mode standard`
+- `/mode approfondi`
+
 Le kit applique une séparation claire des responsabilités :
 - [`methode.yaml`](methode.yaml) (racine) = **séquence canonique** (10 étapes, 5 livrables, mapping des rôles).
 - [`.agents/skills/marketing-skill-kit/SKILL.md`](.agents/skills/marketing-skill-kit/SKILL.md) = **logique d'orchestration**.
@@ -148,9 +145,44 @@ flowchart TD
 
 Le format **ADF** (détail dans [`AGENTS.md`](AGENTS.md)) fonctionne comme une API d'écriture. L'agent utilise des balises pseudo-XML (ex. `<identite>`) pour cibler ses modifications, à la manière d'une mutation locale ou d'un patch Git. Cette méthode évite la réécriture complète du fichier, optimise drastiquement la consommation de tokens et préserve l'intégrité de vos notes personnelles.
 
+Exemple d'édition ciblée :
+
+```xml
+<!-- AVANT -->
+<identite>
+[Renseignez ici le nom de l'entreprise, son secteur et sa mission principale.]
+</identite>
+
+<!-- APRÈS -->
+<identite>
+Nom : Acme Analytics
+Secteur : SaaS B2B (marketing intelligence)
+Mission : Aider les équipes marketing à décider plus vite avec des analyses fiables et actionnables.
+</identite>
+```
+
 ### Sandbox de sécurité
 
 Le script [`install.sh`](install.sh) génère un fichier de permissions local ([`.claude/settings.local.json`](.claude/settings.local.json)) qui interdit physiquement à l'IA d'éditer le dossier [`templates/`](templates/). Cette restriction au niveau du système de fichiers prévient toute altération accidentelle des modèles, tout en gardant vos données projet versionnables et séparées.
+
+Commandes utiles :
+
+```bash
+# Vérifie que le repo est complet et génère les permissions locales
+./install.sh project
+
+# Installe les skills globalement pour Claude + Codex (machine locale)
+./install.sh user
+
+# Variante ciblée Claude seulement
+./install.sh claude
+
+# Variante ciblée Codex seulement
+./install.sh codex
+
+# Réinitialise workspace/ à partir de templates/ (seed des livrables vierges)
+./install.sh reset
+```
 
 ### Human in the Loop
 
