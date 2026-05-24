@@ -1,0 +1,16 @@
+frameworks:
+  - id: objectifs_smart
+    name: "Objectifs SMART"
+    description: "Spécifiques, Mesurables, Atteignables, Réalistes, Temporels."
+  - id: arbre_kpi
+    name: "Arbre de KPI"
+    description: "Séparer métriques d'output, d'outcome et d'impact."
+  - id: impact_effort
+    name: "Matrice Impact/Effort"
+    description: "Prioriser les actions sur une matrice 2x2."
+  - id: moscow
+    name: "MoSCoW"
+    description: "Priorisation : Must, Should, Could, Wont."
+  - id: customer_journey
+    name: "Customer Journey mapping"
+    description: "Étapes de la prise de conscience à la fidélisation, moments de vérité, frictions, canal par étape."

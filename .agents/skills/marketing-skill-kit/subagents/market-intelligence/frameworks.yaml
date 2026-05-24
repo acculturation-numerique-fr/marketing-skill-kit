@@ -1,0 +1,19 @@
+frameworks:
+  - id: pestel
+    name: "PESTEL — Macro-environnement"
+    description: "Six dimensions : Politique, Économique, Socioculturel, Technologique, Environnemental, Légal."
+    use_case: "Étape 2, balise <environnement> — repérer tendances lourdes et ruptures."
+
+  - id: 5_forces_porter
+    name: "5 forces de Porter — Intensité concurrentielle"
+    description: "Pouvoir fournisseurs, Pouvoir clients, Menace entrants, Menace substituts, Rivalité interne."
+    use_case: "Étape 2, balise <concurrence> — qualifier l'intensité du jeu concurrentiel."
+
+  - id: market_sizing
+    name: "Market Sizing — TAM / SAM / SOM"
+    description: "TAM (Total Addressable Market), SAM (Serviceable Available Market), SOM (Serviceable Obtainable Market)."
+    approaches: "Top-down (macrochiffres) ET bottom-up (prix unitaire × nb cibles). Toujours expliciter les hypothèses."
+
+  - id: competitor_positioning
+    name: "Competitor Positioning Map"
+    description: "Positionner 5-7 concurrents sur une matrice 2×2. Axes à définir selon contexte (prix/qualité, innovation/coût, verticale/horizontale, etc.). Révèle les vides de marché."

@@ -1,0 +1,13 @@
+frameworks:
+  - id: content_supply_chain
+    name: "Content Supply Chain"
+    description: "Processus de création : d'une source (étude, webinar) vers des déclinaisons multicanales."
+  - id: plateforme_marque
+    name: "Plateforme de marque"
+    description: "Ton, claims, visual guidelines à respecter pour garantir la cohérence."
+  - id: audit_coherence
+    name: "Audit de cohérence éditoriale"
+    description: "Vérification du message, de la voix et du format."
+  - id: conformite
+    name: "Conformité légale et marketing"
+    description: "Respect des règles (RGPD, claims) avant publication."

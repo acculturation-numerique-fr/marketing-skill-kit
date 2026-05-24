@@ -1,0 +1,16 @@
+frameworks:
+  - id: segmentation_comportementale
+    name: "Segmentation comportementale"
+    description: "Analyse RFM (Récence, Fréquence, Montant) et score de propension."
+  - id: lifecycle_stages
+    name: "Lifecycle Stages Mapping"
+    description: "Acquisition → Activation → Rétention → Advocacy."
+  - id: email_nurturing
+    name: "Email Nurturing Sequences"
+    description: "Règles d'automatisation pour les parcours email personnalisés."
+  - id: ltv_calculus
+    name: "LTV Calculus & Unit Economics"
+    description: "Calcul de la Lifetime Value pour justifier les investissements d'acquisition."
+  - id: churn_prediction
+    name: "Churn Prediction & Prevention"
+    description: "Détection des signaux de désabonnement et actions correctives."

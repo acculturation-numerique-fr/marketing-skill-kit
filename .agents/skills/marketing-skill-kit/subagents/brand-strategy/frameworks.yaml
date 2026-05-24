@@ -1,0 +1,19 @@
+frameworks:
+  - id: chaine_de_valeur
+    name: "Chaîne de valeur (Porter)"
+    description: "Décompose activités principales et de soutien ; révèle où la valeur se crée."
+  - id: vrio
+    name: "VRIO"
+    description: "Analyse des ressources durables : Valeur, Rareté, Imitabilité, Organisation."
+  - id: swot
+    name: "SWOT"
+    description: "Forces/Faiblesses (interne) × Opportunités/Menaces (externe). À n'utiliser qu'en synthèse."
+  - id: usp
+    name: "USP (Unique Selling Proposition)"
+    description: "La promesse différenciante en une phrase."
+  - id: ocean_bleu
+    name: "Océan Bleu"
+    description: "Sortir de la concurrence frontale par l'innovation-valeur."
+  - id: value_proposition_canvas
+    name: "Value Proposition Canvas"
+    description: "Pains / gains du client face aux pain relievers / gain creators de l'offre."

@@ -1,0 +1,169 @@
+frameworks:
+  - id: brainstorming_classique
+    name: "Brainstorming classique"
+    category: "Génération d'idées créatives"
+    description: "Générer un maximum d'idées sans filtrage. A/C : classement par pertinence post-session."
+    trigger: "Besoin d'explorer des solutions multiples sans plafond."
+    
+  - id: brainwriting
+    name: "Brainwriting (6-3-5)"
+    category: "Génération d'idées créatives"
+    description: "Chaque participant écrit 3 idées en 5 min sur un formulaire, passe au suivant qui complète."
+    trigger: "Groupes réticents ou hétérogènes."
+    advantages: "Élimine domination verbale, crée volume rapide."
+
+  - id: rolestorming
+    name: "Rolestorming"
+    category: "Génération d'idées créatives"
+    description: "Générer idées en adoptant des rôles (client insatisfait, expert, concurrent, investisseur, etc.)."
+    trigger: "Étape 7 (JTBD), exploration multi-perspective."
+
+  - id: scamper
+    name: "SCAMPER"
+    category: "Génération d'idées créatives"
+    description: "Mnemonic framework pour modifier une offre existante : Substituer, Combiner, Adapter, Modifier, Proposer autre usage, Eliminer, Réarranger."
+    trigger: "Optimisation progressive d'une offre existante."
+
+  - id: 6_chapeaux
+    name: "6 chapeaux de Bono"
+    category: "Génération d'idées créatives"
+    description: "6 modes de pensée (faits, intuition, créativité, critique, synthèse, contrôle). Chacun porte un « chapeau » à tour de rôle."
+    trigger: "Débats bloqués ou où critiques étouffent créativité."
+
+  - id: world_cafe
+    name: "World Café"
+    category: "Exploration & Analyse collective"
+    description: "Conversation en petits groupes (4-5) autour de tables thématiques. Ambassadeur reste, autres rotent."
+    trigger: "Besoin d'émerger insights transversaux sans hiérarchie."
+
+  - id: open_space
+    name: "Open Space Workshop"
+    category: "Exploration & Analyse collective"
+    description: "Participants proposent les sujets à discuter, s'organisent en sessions auto-gérées. Loi des deux pieds : on peut sortir si pas pertinent."
+    trigger: "Groupes auto-organisés, grand nombre de participants."
+    constraint: "Nécessite animateur léger."
+
+  - id: fishbowl
+    name: "Fishbowl (Aquarium)"
+    category: "Exploration & Analyse collective"
+    description: "Un petit groupe discute en cercle (visible), l'audience observe puis alterne."
+    trigger: "Discussions sensibles ou expertise à exposer au groupe."
+
+  - id: design_thinking
+    name: "Design Thinking"
+    category: "Exploration & Analyse collective"
+    description: "5 étapes : Empathie → Définition problème → Idéation → Prototypage → Test. Approche itérative, centré utilisateur."
+    trigger: "Projet complexe ou mal défini, besoin d'itération."
+
+  - id: dot_voting
+    name: "Dot voting (Gommettes)"
+    category: "Convergence & Priorisation"
+    description: "Chaque participant place X gommettes sur idées à prioriser. Gagnent celles avec le plus de points."
+    trigger: "Trancher rapidement parmi ideas nombreuses."
+    advantages: "Démocratique, visuel, rapide."
+
+  - id: matrice_impact_effort
+    name: "Matrice Impact/Effort"
+    category: "Convergence & Priorisation"
+    description: "Placer idées/actions sur 2×2 : axe X effort, axe Y impact. Prioriser cadran haut-gauche (haut impact, bas effort)."
+    trigger: "Allouer ressources limitées."
+
+  - id: moscow
+    name: "MoSCoW"
+    category: "Convergence & Priorisation"
+    description: "Classifier en 4 niveaux : Must (obligatoire), Should (souhaitable), Could (si temps), Wont (abandonner)."
+    trigger: "Scoping et négociation de version MVP."
+
+  - id: analyse_multicriteres
+    name: "Analyse multicritères pondérée"
+    category: "Convergence & Priorisation"
+    description: "Définir critères + poids, scorer chaque option, calculer score final. Plus rigoureux que dot voting."
+    trigger: "Décisions complexes, approche plus analytique attendue."
+
+  - id: serious_play
+    name: "Serious Play"
+    category: "Co-construction & Immersion"
+    description: "Utiliser briques LEGO pour construire physiquement une stratégie, une vision, un problème. Facilitateur interprète les constructions."
+    trigger: "Débloquer pensées abstraites, impliquer créativement."
+
+  - id: prototypage_rapide
+    name: "Prototypage rapide"
+    category: "Co-construction & Immersion"
+    description: "Créer mockups, wireframes, maquettes physiques pour tester idées concrètement."
+    trigger: "Passer de théorie à concret, tester usabilité early."
+
+  - id: jeux_de_role
+    name: "Jeux de rôle & Simulations"
+    category: "Co-construction & Immersion"
+    description: "Participants jouent scénarios clients, commerciaux, situations critiques."
+    trigger: "Service client training, test value proposition réelle."
+
+  - id: appreciative_inquiry
+    name: "Appreciative Inquiry"
+    category: "Co-construction & Immersion"
+    description: "Se focaliser sur 'ce qui marche' plutôt que problèmes. 4D : Discover → Dream → Design → Destiny."
+    trigger: "Cultures négatives, besoin de positif pour mobiliser."
+
+  - id: method_4d
+    name: "4D (Discover, Dream, Design, Destiny)"
+    category: "Co-construction & Immersion"
+    description: "Discover (succès passés), Dream (futur idéal), Design (systèmes), Destiny (engagements)."
+    trigger: "Transformations organisationnelles profondes."
+
+  - id: pre_mortem
+    name: "Pré-mortem"
+    category: "Gestion des risques & Robustesse"
+    description: "Imaginer qu'on est dans le futur et que le projet a échoué. Pourquoi ? Qu'aurait-on dû faire ?"
+    trigger: "Validation hypothèses (étape 9), tests de robustesse."
+    constraint: "Fait émerger peurs non dites ; bien faciliter pour pas angoisser."
+
+  - id: amdec
+    name: "AMDEC (Analyse des Modes de Défaillance)"
+    category: "Gestion des risques & Robustesse"
+    description: "Lister tous les modes de défaillance possibles, scorer (occurrence × gravité × détectabilité)."
+    trigger: "Qualité/fiabilité obsession, processus critiques."
+    constraint: "Très structurée, demande rigueur statistique."
+
+  - id: monte_carlo
+    name: "Monte Carlo"
+    category: "Gestion des risques & Robustesse"
+    description: "Simulation : tirer aléatoirement dans distributions de probabilité pour chaque variable clé."
+    trigger: "Prévisions financières, scénarios complexes."
+    constraint: "Demande données distribution + compétence stats."
+
+  - id: delphi
+    name: "Méthode Delphi"
+    category: "Consensus & Décision collective"
+    description: "Itérative, anonyme, objectif consensus d'experts. En plusieurs rounds de consensus."
+    trigger: "Besoin légitimité + silence des minorités bruyantes."
+
+  - id: sociocratie
+    name: "Théorie du Consentement (Sociocratie)"
+    category: "Consensus & Décision collective"
+    description: "Pas besoin d'unanimité : 'Pouvez-vous vivre avec cette décision ?'. Intégrer objections."
+    trigger: "Cultures participatives / décisions par consensus."
+    advantages: "Respecte diversité, évite bloqueurs stupides."
+
+  - id: conseil_decision
+    name: "Conseil de Décision"
+    category: "Consensus & Décision collective"
+    description: "Group discute, chef de projet prend la décision finale (after listening)."
+    trigger: "Urgence + besoin d'écoute vraie après."
+
+  - id: qqoqcp
+    name: "Méthode des 6 questions (QQOQCP)"
+    category: "Méthodes créatives de décision"
+    description: "Poser systematically : Qui, Quoi, Où, Quand, Comment, Pourquoi."
+    trigger: "Problème mal limité, besoin de clarté systématique."
+
+  - id: pensee_laterale
+    name: "Pensée latérale (De Bono)"
+    category: "Méthodes créatives de décision"
+    description: "Changer perspective, poser questions inattendues, combiner idées non-liées."
+    trigger: "Impasse créative, besoin discontinuité."
+
+  - id: methode_disney
+    name: "Méthode Disney (3 rôles)"
+    category: "Méthodes créatives de décision"
+    description: "Alterner 3 postures : Rêveur (visionnaire), Réaliste (implémentation), Critique (risques)."
+    trigger: "Arbitrer entre innovation et pragmatisme."

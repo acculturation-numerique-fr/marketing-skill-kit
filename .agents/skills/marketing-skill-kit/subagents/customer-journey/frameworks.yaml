@@ -1,0 +1,13 @@
+frameworks:
+  - id: personas_comportementaux
+    name: "Personas comportementaux"
+    description: "Profils fondés sur des comportements réels (déclencheur, processus, objections), pas sur de la démographie."
+  - id: jtbd
+    name: "Jobs To Be Done (JTBD)"
+    description: "Quel « job » le client cherche-t-il à accomplir ? (Contexte + motivation + résultat cherché)."
+  - id: customer_journey_mapping
+    name: "Customer Journey Mapping"
+    description: "Étapes, canaux, et moments clés de la prise de conscience à la fidélisation."
+  - id: friction_point_analysis
+    name: "Friction Point Analysis"
+    description: "Identifier où l'expérience se dégrade (irritants, ruptures)."
