@@ -90,17 +90,17 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    U[Etudiant<br/>Navigateur] --> CW[Claude Web]
+    U[Etudiant Navigateur] --> CW[Claude Web]
 
     CW -->|Connector 1| MA[MCP Authoring]
     CW -->|Connector 2 optionnel| MR[MCP Research]
 
-    MA --> WS[workspace/*.md]
-    MA --> KN[knowledge/]
-    MA --> TP[templates/ (lecture seule)]
-    MA --> MY[methode.yaml]
+    MA --> WS[Workspace documents]
+    MA --> KN[Knowledge folder]
+    MA --> TP[Templates read only]
+    MA --> MY[Method yaml]
 
-    MR --> EXT[Sources externes<br/>Web, APIs, bases]
+    MR --> EXT[Sources externes web api bases]
 ```
 
 ## 4.3 Répartition des responsabilités
