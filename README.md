@@ -162,19 +162,19 @@ Le script [`install.sh`](install.sh) génère un fichier de permissions local ([
 Commandes utiles :
 
 ```bash
-# Vérifie que le repo est complet et génère les permissions locales
+# Check repo + permissions locales
 ./install.sh project
 
-# Installe les skills globalement pour Claude + Codex (machine locale)
+# Installe skills Claude + Codex
 ./install.sh user
 
-# Variante ciblée Claude seulement
+# Claude seulement
 ./install.sh claude
 
-# Variante ciblée Codex seulement
+# Codex seulement
 ./install.sh codex
 
-# Réinitialise workspace/ à partir de templates/ (seed des livrables vierges)
+# Reset/seed workspace
 ./install.sh reset
 ```
 
