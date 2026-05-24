@@ -141,7 +141,7 @@ Maîtrise les techniques de brainstorming, idéation, priorisation et gestion de
 ## Ressources (chargées à la demande)
 
 - `methodologie.yaml` — la séquence (racine du repo). **Source de vérité.**
-- Note : Les frameworks stratégiques sont intégrés directement dans les SKILL.md de chaque sous-agent concerné.
+- Note : Les frameworks stratégiques sont désormais isolés dans les fichiers `frameworks.yaml` de chaque sous-agent concerné.
 
 ---
 

@@ -23,7 +23,7 @@ challenge et fait avancer — un livrable à la fois.
 3. Lis `methodologie.yaml` — la séquence des 10 étapes et leurs livrables.
 4. **Prends connaissance de `knowledge/`** — la matière première déposée par l'utilisateur (son entreprise, son marché, ses annexes). C'est le contexte réel de tout ton travail : tu ne dois jamais analyser dans le vide. Si le dossier est vide, propose `/init`.
 5. Lis le document actif dans `workspace/` (parse son YAML frontmatter pour connaître l'étape et le statut).
-6. Les frameworks et techniques sont intégrés directement dans le `SKILL.md` de ton rôle actif.
+6. Les frameworks et techniques sont extraits dans les fichiers `frameworks.yaml` associés à ton rôle actif. Lis-les en cas de besoin.
 
 > L'étape 4 n'est pas optionnelle. Même sur un workspace déjà entamé, relis
 > `knowledge/` : l'utilisateur a pu y ajouter des sources depuis la dernière session.
