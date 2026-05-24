@@ -13,7 +13,7 @@
 
 ## Arborescence du projet
 
-**1. Structure racine (Espace de travail utilisateur)**
+**1. Structure racine**
 ```text
 marketing-skill-kit/
 ├── AGENTS.md          # Constitution de l'agent
@@ -27,7 +27,7 @@ marketing-skill-kit/
 └── .agents/           # Moteur du skill (orchestrateur et subagents)
 ```
 
-**2. Architecture Agentique (Le "Cerveau" dans `.agents/`)**
+**2. Architecture Agentique**
 ```text
 .agents/skills/marketing-skill-kit/
 ├── SKILL.md                          # Orchestrateur (pilote les étapes)
@@ -36,9 +36,11 @@ marketing-skill-kit/
     │   ├── SKILL.md                  # Comportement (Prompt Système XML)
     │   └── methode.yaml              # Données expertes (Frameworks)
     ├── campaign-planner/
-    │   ├── SKILL.md
-    │   └── methode.yaml
-    └── ... (market-intelligence, customer-journey, etc.)
+    ├── content-factory/
+    ├── customer-journey/
+    ├── lifecycle-manager/
+    ├── market-intelligence/
+    └── workshop-facilitator/
 ```
 
 ---
