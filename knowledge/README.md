@@ -20,8 +20,7 @@ posera des questions pour combler les trous.
 
 1. Déposez vos documents dans ce dossier.
 2. Dans le chat, lancez **`/init`**.
-3. L'agent lit `knowledge/`, dialogue avec vous pour cadrer, puis initialise
-   vos 5 livrables dans `workspace/`.
+3. L'agent lit `knowledge/`, dialogue avec vous pour cadrer, puis commence à travailler sur vos livrables dans `workspace/`.
 
 > Ce dossier est votre **input**. Les livrables produits vivent dans `workspace/`.
 > Rien de ce que vous mettez ici n'est modifié par l'agent : c'est votre source.

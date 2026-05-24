@@ -39,34 +39,25 @@ marketing-skill-kit/
 
 ---
 
-## Installation
+## Démarrer un projet (Workflow)
 
-```bash
-git clone <url-du-repo> marketing-skill-kit
-cd marketing-skill-kit
-./install.sh project        # vérifie le repo et initialise workspace/
-```
-
-Pour rendre le skill disponible partout :
-
-```bash
-./install.sh user           # installe le skill pour Claude Code ET Codex
-```
-
----
-
-## Initialisation
-
-1. **Préparer le terrain** : Déposez vos documents bruts (chiffres, marché, notes) dans [`knowledge/`](knowledge/).
-2. **Brancher l'agent IA** : Ouvrez le dépôt avec l'outil de votre choix :
-   - **Claude Code / Codex** : exécutez [`./install.sh`](install.sh) `user`, puis travaillez dans le repo.
+1. **Cloner et initialiser le dépôt** :
+   Téléchargez le projet et préparez l'environnement (cela copie les modèles dans `workspace/` et génère les permissions locales de sécurité).
+   ```bash
+   git clone <url-du-repo> mon-projet-marketing
+   cd mon-projet-marketing
+   ./install.sh project
+   ```
+2. **Préparer votre contexte** : Déposez vos documents bruts (chiffres, marché, notes) dans [`knowledge/`](knowledge/).
+3. **Connecter l'agent IA** : Ouvrez le dépôt avec l'outil de votre choix :
+   - **Claude Code / Codex** : exécutez `./install.sh user` (une seule fois pour installer le skill globalement sur votre machine), puis lancez l'outil dans le repo.
    - **Claude web (Pro/Team/Enterprise)** : poussez le repo sur GitHub privé, puis connectez-le via *Connectors*.
    - **Claude Desktop** : ajoutez le chemin du repo au serveur MCP (`@modelcontextprotocol/server-filesystem`).
-3. **Démarrer la session** :
+4. **Démarrer la session** :
    - **Claude Code** lit [`CLAUDE.md`](CLAUDE.md) (qui importe [`AGENTS.md`](AGENTS.md)). Ouvrez le repo et décrivez votre besoin (boot automatique).
-   - **Codex** lit [`AGENTS.md`](AGENTS.md) directement. Tapez **`$marketing-skill-kit`** pour forcer l'exécution de manière déterministe, ou laissez-le s'activer selon votre prompt.
-4. **Cadrer le projet** : Lancez la commande **`/init`**. L'agent analyse votre contexte et prépare les livrables.
-5. **Avancer et valider** : L'agent applique le framework requis et rédige de manière ciblée. Vous débloquez la suite en validant manuellement chaque étape (cases `- [ ]` → `- [x]`).
+   - **Codex** lit [`AGENTS.md`](AGENTS.md) directement. Tapez **`$marketing-skill-kit`** pour forcer l'exécution.
+5. **Cadrer avec l'agent** : Lancez la commande **`/init`** dans le chat. L'agent analyse votre contexte (`knowledge/`) et commence à travailler sur vos livrables (`workspace/`).
+6. **Avancer et valider** : L'agent applique le framework requis et rédige de manière ciblée. Vous débloquez la suite en validant manuellement chaque étape (cases `- [ ]` → `- [x]`).
 
 > **Pourquoi deux fichiers racine ?** Claude Code ne lit pas [`AGENTS.md`](AGENTS.md) nativement (doc 2026) et Codex ne lit pas [`CLAUDE.md`](CLAUDE.md). Le [`CLAUDE.md`](CLAUDE.md) sert donc de pont (`@AGENTS.md`) pour garantir une source de vérité unique. L'option de symlink (`ln -s AGENTS.md CLAUDE.md`) est possible sur Mac/Linux, mais évitée ici pour garantir la compatibilité des `.zip`.
 

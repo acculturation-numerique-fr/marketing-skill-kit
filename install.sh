@@ -38,7 +38,9 @@ install_project() {
     [ -d "$ROOT/$d" ] || { echo "✗ Missing required directory: ./$d"; missing=1; }
   done
 
-  if [ ! -d "$ROOT/workspace" ] || [ -z "$(ls -A "$ROOT/workspace" 2>/dev/null)" ]; then
+  local ws_files
+  ws_files=$(ls -A "$ROOT/workspace" 2>/dev/null | grep -v '^\.gitkeep$' || true)
+  if [ ! -d "$ROOT/workspace" ] || [ -z "$ws_files" ]; then
     echo "• Seeding ./workspace from ./templates..."
     mkdir -p "$ROOT/workspace"
     for f in "$ROOT"/templates/*.md; do
