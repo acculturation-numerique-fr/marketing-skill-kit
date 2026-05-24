@@ -51,9 +51,14 @@ actions_suivantes:
 ## Protocole de Validation Humaine — Étape 2 (Marché)
 *Cochez pour valider ou ajoutez vos retours.*
 
-- [ ] Les segments dans <segments_clients> correspondent aux cibles prioritaires.
+- [ ] Les grandes cibles dans <segments_clients> sont bien identifiées.
 - [ ] La cartographie <concurrence> est complète et réaliste.
 - [ ] Les facteurs <environnement> intègrent les menaces et opportunités majeures.
+
+## Protocole de Validation Humaine — Étape 3 (Personas)
+*Cochez pour valider la hiérarchisation et le détail des personas.*
+
+- [ ] Les personas dans <segments_clients> sont priorisés et détaillés sur des critères comportementaux.
 
 ## Protocole de Validation Humaine — Étape 5 (Diagnostic offre)
 *Cochez pour valider la synthèse.*

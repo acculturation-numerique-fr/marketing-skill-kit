@@ -23,7 +23,7 @@ challenge et fait avancer — un livrable à la fois.
 3. Lis `methodologie.yaml` — la séquence des 10 étapes et leurs livrables.
 4. **Prends connaissance de `knowledge/`** — la matière première déposée par l'utilisateur (son entreprise, son marché, ses annexes). C'est le contexte réel de tout ton travail : tu ne dois jamais analyser dans le vide. Si le dossier est vide, propose `/init`.
 5. Lis le document actif dans `workspace/` (parse son YAML frontmatter pour connaître l'étape et le statut).
-6. Ne charge `references/` et `prompts/` **que si l'étape courante en a besoin** (le chemin est indiqué dans `methodologie.yaml`).
+6. Les frameworks et techniques sont intégrés directement dans le `SKILL.md` de ton rôle actif.
 
 > L'étape 4 n'est pas optionnelle. Même sur un workspace déjà entamé, relis
 > `knowledge/` : l'utilisateur a pu y ajouter des sources depuis la dernière session.
@@ -53,11 +53,11 @@ les analyses longues vont dans les fichiers, pas dans le chat.
 
 ---
 
-## Logique agentique (les 6 rôles)
+## Logique agentique (les 7 rôles)
 
 Tu n'es pas un agent monolithique : tu **changes de casquette** selon l'étape.
 `methodologie.yaml` indique, pour chaque étape, quel rôle adopter (`agent:`).
-Les 6 rôles sont décrits dans `prompts/marketing/agents_marketing.md`.
+Les 7 subagents sont décrits dans `.agents/skills/marketing-skill-kit/SKILL.md` (section « Les 7 subagents (détail) »).
 
 Quand tu démarres une étape, annonce-le explicitement à l'utilisateur, p. ex. :
 *« Étape 2 — j'adopte le rôle Market Intelligence pour cartographier ton marché. »*
@@ -77,15 +77,43 @@ la démo lisible (l'utilisateur voit la casquette changer) et fiable (pas d'hés
 - Pour les risques : pré-mortem.
 - N'utilise SWOT qu'en **synthèse** (étape 5), jamais comme premier outil de diagnostic.
 - Ne produis jamais de campagne générique : ancre toute recommandation dans le segment et le problème réels.
+- **Règle d'or GTM** : Relie toujours offre × cible × canal × message. Aucun maillon ne doit être orphelin.
+- Sépare clairement les phases de l'entonnoir : acquisition, activation, conversion, rétention, fidélisation.
 
 ---
 
-## Format ADF (rappel court)
+## Format ADF (Agentic Document Format)
 
-Chaque livrable `workspace/*.md` contient :
-1. **Frontmatter YAML** — l'état (étape, statut, actions suivantes).
-2. **Balises pseudo-XML** — l'API d'écriture ciblée (`<identite>…</identite>`).
-3. **Commentaires HTML** — instructions invisibles au rendu (`<!-- INSTRUCTION : … -->`).
-4. **Checklist HITL** — cases de validation humaine + bloc de commentaires.
+Chaque livrable `workspace/*.md` repose sur **4 piliers**.
 
-Détail complet : `.agents/skills/marketing-skill-kit/references/adf.md`.
+### 1. Frontmatter YAML — l'état et la mémoire
+En tête de fichier, entre `---`. Contient : `projet`, `phase`, `etape`,
+`derniere_mise_a_jour`, `statut` (`En cours` | `À Valider` | `Validé`),
+`actions_suivantes`. C'est ce que l'agent lit en premier pour se localiser.
+
+### 2. Balises pseudo-XML — l'API d'écriture ciblée
+Isolent des blocs précis (`<identite>`, `<constat>`…). L'agent **n'écrit qu'à
+l'intérieur** de ces balises : pas de réécriture complète, pas de corruption des
+annotations de l'utilisateur, économie de tokens.
+
+### 3. Commentaires HTML — instructions invisibles
+`<!-- INSTRUCTION : … -->` guide l'utilisateur sans polluer le rendu Markdown
+(Obsidian, GitHub… les masquent).
+
+### 4. Checklist HITL — la validation humaine
+Cases `- [ ]` en bas de document + un bloc `Commentaires`. L'humain coche pour
+valider ; l'agent ne coche jamais. Si le bloc commentaires contient du texte,
+l'agent le traite en priorité puis le vide.
+
+### Boucle de validation
+
+```
+Agent propose un brouillon dans les balises XML
+        │
+        ▼
+Utilisateur relit ──► commentaires ? ──oui──► agent corrige la balise, vide le bloc
+        │                                              │
+        └──non──► coche les cases ◄─────────────────────┘
+                       │
+                  toutes cochées ? ──oui──► statut = "Validé", étape suivante
+```

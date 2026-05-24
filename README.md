@@ -5,9 +5,9 @@
 > 5 livrables stratégiques — du cadrage au go-to-market.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Standard: ADF](https://img.shields.io/badge/Standard-ADF-brightgreen.svg)](#le-format-adf)
-[![Agent: Claude & Codex](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex-orange.svg)](#brancher-claude)
-[![Obsidian: Compatible](https://img.shields.io/badge/Obsidian-Compatible-purple.svg)](#couche-obsidian-optionnelle)
+[![Standard: ADF](https://img.shields.io/badge/Standard-ADF-brightgreen.svg)](AGENTS.md#format-adf-agentic-document-format)
+[![Agent: Claude & Codex](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex-orange.svg)](#démarrer-un-projet-workflow)
+[![Obsidian: Compatible](https://img.shields.io/badge/Obsidian-Compatible-purple.svg)](#dashboard-obsidian)
 
 ---
 
@@ -23,7 +23,7 @@ marketing-skill-kit/
 ├── templates/         # Modèles ADF vierges (protégés)
 ├── knowledge/         # Vos sources pour le cas pratique
 ├── workspace/         # Fichiers de travail actifs de vos livrables
-└── .agents/           # Moteur du skill (prompts et frameworks)
+└── .agents/           # Moteur du skill (orchestrateur et subagents)
 ```
 
 ---
@@ -37,9 +37,33 @@ marketing-skill-kit/
 | [`workspace/`](workspace/) | **Output** — Vos 5 livrables stratégiques co-développés avec l'agent.                |
 | [`.agents/`](.agents/)     | **Moteur** — L'orchestrateur de la méthodologie et les configurations d'agents.        |
 
+### Flux de données
+
+```mermaid
+graph LR
+    subgraph Input
+        K["knowledge/"]
+        T["templates/"]
+    end
+  
+    subgraph Moteur
+        S[".agents/"]
+        A(("Agent IA"))
+    end
+  
+    subgraph Output
+        W["workspace/"]
+    end
+
+    K --> A
+    T --> A
+    S -.-> A
+    A ==> W
+```
+
 ---
 
-## Démarrer un projet (Workflow)
+## Démarrer un projet
 
 1. **Cloner et initialiser le dépôt** :
    Téléchargez le projet et préparez l'environnement (cela copie les modèles dans `workspace/` et génère les permissions locales de sécurité).
@@ -71,7 +95,7 @@ Piloté par [`methodologie.yaml`](methodologie.yaml), le framework contraint l'I
 
 ### Édition ciblée (Format ADF)
 
-Le format **ADF** (détail dans [`.agents/skills/marketing-skill-kit/references/adf.md`](.agents/skills/marketing-skill-kit/references/adf.md)) fonctionne comme une API d'écriture. L'agent utilise des balises pseudo-XML (ex. `<identite>`) pour cibler ses modifications, à la manière d'une mutation locale ou d'un patch Git. Cette méthode évite la réécriture complète du fichier, optimise drastiquement la consommation de tokens et préserve l'intégrité de vos notes personnelles.
+Le format **ADF** (détail dans [`AGENTS.md`](AGENTS.md#format-adf-agentic-document-format)) fonctionne comme une API d'écriture. L'agent utilise des balises pseudo-XML (ex. `<identite>`) pour cibler ses modifications, à la manière d'une mutation locale ou d'un patch Git. Cette méthode évite la réécriture complète du fichier, optimise drastiquement la consommation de tokens et préserve l'intégrité de vos notes personnelles.
 
 ### Sandbox de sécurité
 
@@ -83,4 +107,4 @@ Les cases de validation (`- [ ]`) agissent comme des variables booléennes de tr
 
 ### Dashboard Obsidian
 
-Le projet est pensé pour s'intégrer nativement à **Obsidian**. Le système de fichiers sert de base de données Markdown. En ouvrant le dépôt dans Obsidian, le plugin **Dataview** requête les métadonnées YAML pour compiler un tableau de bord de suivi dynamique en temps réel ([`workspace/_DASHBOARD.md`](workspace/_DASHBOARD.md)), sans nécessiter la moindre ligne de code front-end. En l'absence d'Obsidian, la structure YAML reste parfaitement lisible.
+Le projet est pensé pour s'intégrer nativement à **Obsidian**. Le système de fichiers sert de base de données Markdown. En ouvrant le dépôt dans Obsidian, le plugin **Dataview** requête les métadonnées YAML pour compiler un tableau de bord de suivi dynamique en temps réel ([`templates/_DASHBOARD.md`](templates/_DASHBOARD.md)), sans nécessiter la moindre ligne de code front-end. En l'absence d'Obsidian, la structure YAML reste parfaitement lisible.

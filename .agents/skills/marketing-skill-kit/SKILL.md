@@ -26,7 +26,7 @@ celle-ci vit exclusivement dans `methodologie.yaml`.
 
 1. **Détecte l'état.** Ouvre le document actif dans `workspace/`, parse son frontmatter (`etape`, `statut`, `actions_suivantes`).
 2. **Localise-toi.** Croise `etape` avec `methodologie.yaml` pour savoir où tu en es.
-3. **Charge le strict nécessaire.** Lis le `framework` et le `prompt` indiqués pour l'étape courante — rien de plus.
+3. **Charge le strict nécessaire.** Lis le `framework` indiqué pour l'étape courante — rien de plus.
 
 Si aucun travail n'existe encore (workspace vide ou identique aux templates),
 propose la commande `/init`.
@@ -47,7 +47,7 @@ propose la commande `/init`.
 
 ```
 1. ANNONCE   → "Étape N — j'adopte le rôle <agent> pour <but>."
-2. CHARGE    → le framework + le prompt de l'étape (cf. methodologie.yaml)
+2. INVOQUE   → le skill correspondant via runSubagent(<skill-name>)
 3. DIALOGUE  → 1 à 3 questions précises (cf. règles de facilitation, AGENTS.md)
 4. RÉDIGE    → uniquement dans les balises XML de l'étape, dans le bon livrable
 5. VALIDE    → invite l'utilisateur à cocher la checklist HITL
@@ -59,14 +59,89 @@ propose la commande `/init`.
 
 ---
 
+## Architecture : Invocation des 7 skills
+
+L'orchestrateur invoke chaque rôle comme subagent autonome :
+
+| Étape | Rôle invoqué | Subagent |
+|-------|--------------|----------|
+| 1 | Brand Strategy | `runSubagent("brand-strategy")` |
+| 2 | Market Intelligence | `runSubagent("market-intelligence")` |
+| 3 | Customer Journey | `runSubagent("customer-journey")` |
+| 4 | Brand Strategy | `runSubagent("brand-strategy")` |
+| 5 | Brand Strategy | `runSubagent("brand-strategy")` |
+| 6 | Campaign Planner | `runSubagent("campaign-planner")` |
+| 7 | Customer Journey | `runSubagent("customer-journey")` |
+| 8 | Brand Strategy | `runSubagent("brand-strategy")` |
+| 9 | Brand Strategy | `runSubagent("brand-strategy")` |
+| 10 | Campaign Planner + Content Factory + Lifecycle Manager (optionnel) | `runSubagent("campaign-planner")` + autres |
+
+| * | Workshop Facilitator | `runSubagent("workshop-facilitator")` |
+
+Chaque subagent a sa propre SKILL.md documentée dans `.agents/skills/marketing-skill-kit/subagents/[skill-name]/`.
+
+---
+
+## Les 7 subagents (détail)
+
+L'orchestrateur invoque l'un de ces 7 subagents selon l'étape de la méthodologie.
+Chaque subagent a sa propre SKILL.md avec mission, frameworks, inputs/outputs et constraints détaillés.
+
+### 1. Market Intelligence
+**Étapes** : 2 (Analyse du marché)
+
+Suivi continu des marchés, concurrents, consommateurs, signaux faibles.
+Produit notes de marché, synthétise études, croise CRM / données sociales / tendances.
+Sortie alimente `<concurrence>` et `<environnement>` (MARCHE.md).
+
+### 2. Brand Strategy
+**Étapes** : 1, 4, 5, 8, 9 (identité, diagnostic, positionnement, USP, VPC)
+
+Audit et structuration du positionnement et du territoire de marque.
+Compare concurrents, repère différenciation, audite preuves marque,
+vérifie cohérence promesse/discours/expérience.  
+**Rôle clé** : porte le fil rouge stratégique. Plus sollicité.
+
+### 3. Campaign Planner
+**Étapes** : 6 (Formulation du problème), 10 (Stratégie de lancement)
+
+Conception et orchestration des campagnes. Part du brief, analyse cible,
+objectifs, canaux, budget, performances. Produit plan structuré avec phases
+acquisition/activation/conversion/rétention/fidélisation.
+
+### 4. Content Factory
+**Étapes** : 10 (Écosystème éditorial) + à la demande
+
+Production, déclinaison, adaptation et vérification des contenus.
+Content supply chain : d'une source vers déclinaisons multicanales.
+Garantit cohérence éditoriale, signale risques (ton, claims, conformité).
+
+### 5. Customer Journey
+**Étapes** : 3 (Personas), 7 (JTBD), 10 (Parcours)
+
+Analyse des parcours clients réels. Connecte analytics, support, NPS, avis, CRM.
+Identifie irritants, ruptures, moments de vérité.
+Passe d'une vision déclarative de satisfaction à logique opérationnelle (churn).
+
+### 6. Lifecycle Manager
+**Étapes** : 10 (Go-to-market, extension rétention/fidélisation)
+
+Animation dynamique du cycle de vie client. Détecte réactivation,
+conçoit parcours email, segmente par comportement.
+Maximise rétention et LTV via upsell/cross-sell intelligents.
+
+### 7. Workshop Facilitator
+**Étapes** : À la demande
+
+Animer des ateliers de co-construction avec l'utilisateur.
+Maîtrise les techniques de brainstorming, idéation, priorisation et gestion des risques (pré-mortem). Intervient de manière transverse lorsque l'utilisateur a besoin d'être débloqué ou challengé créativement.
+
+---
+
 ## Ressources (chargées à la demande)
 
 - `methodologie.yaml` — la séquence (racine du repo). **Source de vérité.**
-- `references/strategic-frameworks.md` — PESTEL, Porter, VRIO, SWOT, BCG, Ansoff, Océan Bleu, JTBD, VPC, etc.
-- `references/gtm-methodology.md` — la séquence GTM détaillée (étapes 7→10).
-- `references/adf.md` — le format de document ADF.
-- `prompts/management/` — analyse_action, etude_de_marche, brainstorm.
-- `prompts/marketing/agents_marketing.md` — les 6 rôles d'agent.
+- Note : Les frameworks stratégiques sont intégrés directement dans les SKILL.md de chaque sous-agent concerné.
 
 ---
 
@@ -81,3 +156,5 @@ propose la commande `/init`.
 | 7, 9, 10 | `GTM.md` | Customer Journey / Campaign Planner |
 
 > Cette table est un **résumé de lecture** ; en cas de doute, `methodologie.yaml` fait foi.
+
+
