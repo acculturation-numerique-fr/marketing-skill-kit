@@ -5,11 +5,11 @@ etape: 7
 derniere_mise_a_jour: "[YYYY-MM-DD]"
 statut: "En cours" # En cours | À Valider | Validé
 actions_suivantes:
+  - "Décrire les scénarios prospectifs dans <scenarios_prospectifs>"
+  - "Hiérarchiser les options dans <options_solution>"
+  - "Qualifier la solution retenue dans <solution_retendue>"
   - "Formaliser le job client dans <jtbd>"
   - "Définir l'offre et la proposition de valeur dans <offres_proposees>"
-  - "Préciser les cibles dans <cibles>"
-  - "Formuler le positionnement dans <positionnement>"
-  - "Identifier les leviers de différenciation dans <differenciation>"
   - "Valider l'adéquation besoin/offre dans <value_proposition_canvas>"
 ---
 
@@ -22,7 +22,25 @@ actions_suivantes:
 
 # Définition de la Solution
 
-*Guide rapide : ce document définit l'offre, du besoin client à sa validation. Il porte les étapes 7 (besoin), 8 (offre) et 9 (validation), dans l'ordre logique.*
+*Guide rapide : ce document porte les étapes 7 (scénarios), 8 (hiérarchisation) et 9 (sélection + formalisation de l'offre).*
+
+## 0. Scénarios prospectifs (Étape 7)
+<!-- INSTRUCTION : Décrivez plusieurs évolutions plausibles du marché et de la concurrence (scénario prudent, médian, offensif). -->
+<scenarios_prospectifs>
+[Listez 2 à 4 scénarios plausibles et leurs implications stratégiques.]
+</scenarios_prospectifs>
+
+## 0 bis. Hiérarchisation des options (Étape 8)
+<!-- INSTRUCTION : Recensez les options de solution et classez-les avec une logique Impact/Effort ou MoSCoW. -->
+<options_solution>
+[Listez les options de solution, leur score/priorité, et la justification.]
+</options_solution>
+
+## 0 ter. Solution retenue (Étape 9)
+<!-- INSTRUCTION : Précisez la solution sélectionnée et les critères de validation associés avant formalisation complète. -->
+<solution_retendue>
+[Indiquez la solution choisie, pourquoi elle est retenue, et les critères de succès/risques.]
+</solution_retendue>
 
 ## 1. Job To Be Done (JTBD)
 <!-- INSTRUCTION : Le « job » que le client cherche à accomplir, au-delà du produit. Étape 7 — rôle Customer Journey. Format : « Quand [situation], je veux [motivation], afin de [résultat]. » Distinguez job fonctionnel, émotionnel, social. -->
@@ -63,15 +81,16 @@ actions_suivantes:
 ---
 
 ## Protocole de Validation Humaine — Étape 7 (JTBD)
-- [ ] Le <jtbd> capture un vrai job client, pas une description de produit.
+- [ ] Les <scenarios_prospectifs> couvrent des évolutions crédibles et contrastées.
 
 ## Protocole de Validation Humaine — Étape 8 (Offre)
-- [ ] L'offre <offres_proposees> répond directement au job identifié en étape 7.
-- [ ] Les <cibles> sont cohérentes avec les personas de MARCHE.md.
-- [ ] Le <positionnement> est clair et différenciant.
-- [ ] Les <differenciation> constituent un réel avantage concurrentiel.
+- [ ] Les <options_solution> sont priorisées avec des critères explicites.
 
 ## Protocole de Validation Humaine — Étape 9 (Validation)
+- [ ] La <solution_retendue> est justifiée et validée par des critères clairs.
+- [ ] Le <jtbd> capture un vrai job client, pas une description de produit.
+- [ ] L'offre <offres_proposees> répond au job identifié.
+- [ ] Les <cibles>, le <positionnement> et la <differenciation> sont cohérents.
 - [ ] Le <value_proposition_canvas> montre un fit explicite entre pains/gains et l'offre.
 - [ ] Les écarts (pains non traités) sont identifiés honnêtement.
 

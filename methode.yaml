@@ -112,28 +112,28 @@ sequences:
     etapes:
 
       - etape: "7"
-        nom: "Formalisation des besoins (JTBD)"
+        nom: "Scénarios prospectifs"
         livrable: SOLUTION
-        balises_xml: ["jtbd"]
-        agent: "Customer Journey"
-        framework: "Jobs To Be Done"
-        but: "Expliciter le job que le client cherche à accomplir."
+        balises_xml: ["scenarios_prospectifs"]
+        agent: "Market Intelligence"
+        framework: "Scénarios prospectifs (ARIS / SCAMPER / Porter)"
+        but: "Explorer les évolutions plausibles du marché et de la concurrence."
 
       - etape: "8"
-        nom: "Définition de l'offre et de l'USP"
+        nom: "Hiérarchisation des solutions potentielles"
         livrable: SOLUTION
-        balises_xml: ["offres_proposees", "cibles", "positionnement", "differenciation"]
+        balises_xml: ["options_solution"]
         agent: "Brand Strategy"
-        framework: "USP + Océan Bleu"
-        but: "Définir l'offre, la cible, le positionnement et la différenciation."
+        framework: "Matrice de priorisation (Impact/Effort ou MoSCoW)"
+        but: "Classer les options de solution selon leur pertinence stratégique et leur faisabilité."
 
       - etape: "9"
-        nom: "Validation des hypothèses (VPC)"
+        nom: "Sélection et validation d'une solution viable"
         livrable: SOLUTION
-        balises_xml: ["value_proposition_canvas"]
+        balises_xml: ["solution_retendue", "jtbd", "offres_proposees", "cibles", "positionnement", "differenciation", "value_proposition_canvas"]
         agent: "Brand Strategy"
-        framework: "Value Proposition Canvas + pré-mortem"
-        but: "Confronter pains/gains aux pain relievers/gain creators ; tester la robustesse."
+        framework: "Critères de décision + USP + Value Proposition Canvas + pré-mortem"
+        but: "Retenir une solution, la formaliser en offre (JTBD/USP/VPC) et tester sa robustesse."
 
       - etape: "10"
         nom: "Stratégie de go-to-market"
