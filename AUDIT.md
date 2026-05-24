@@ -1,167 +1,74 @@
 # AUDIT — Kit agentique d'analyse et de décision marketing
 
-Date: 2026-05-25  
+Date: 2026-05-25
 Périmètre: `/home/tco/Bureau/projets/agents/marketing-skill-kit`
 
 ---
 
-## 1) Rappel du scope
+## 1) Scope
 
-Le projet est un **kit agentique marketing** qui vise à produire, avec validation humaine, 5 livrables ADF (`ENTREPRISE`, `MARCHE`, `PROBLEME`, `SOLUTION`, `GTM`) au travers d'une méthode en 10 étapes.
+Le projet est un **Kit agentique d'analyse et de décision marketing** avec méthode en **10 étapes** et **5 livrables ADF** (`ENTREPRISE`, `MARCHE`, `PROBLEME`, `SOLUTION`, `GTM`) validés en HITL.
 
 ### Objectif produit prioritaire
+
 - **Démarrage étudiant en moins de 5 minutes**.
 - Priorité d'usage: **navigateur web (cloud)**.
-- Plan B: si la version web native est trop limitée, passer par **MCP** (serveur unique ou double serveur).
+- Alternative robuste: **local-first** (terminal/desktop/IDE) ou **MCP custom**.
 
 ### Exigences non négociables
-1. Écriture ciblée sur balises ADF (pas de réécriture globale).
-2. Validation Human-in-the-Loop (HITL) maintenue.
-3. Séparation claire entre contenu étudiant (`workspace`) et templates (`templates`).
-4. Traçabilité des modifications (logs / audit).
+
+1. Écriture ciblée sur balises ADF dans `workspace/*.md`.
+2. Validation Human-in-the-Loop maintenue.
+3. `templates/` jamais modifié en run courant.
+4. Traçabilité des modifications.
 
 ---
 
-## 2) Partie Claude (Anthropic)
+## 2) Claude
 
-## 2.1 Ce qui marche très bien
-### Claude Code (local / terminal)
-- Fit fort avec l'architecture actuelle (repo + scripts + état fichier persistant).
-- Compatible avec la logique ADF et la progression d'étapes.
-- MCP supporté en local (`stdio`) et distant (`SSE/HTTP`).
-
-### Claude Web + GitHub connector
-- Très bon pour lecture/revue/coaching.
-- Démarrage rapide sans terminal.
-
-## 2.2 Limites en web cloud (sans MCP)
-1. Les conventions `/init`, `/next`, `/mode` ne sont pas des commandes système garanties.
-2. Les garde-fous de `install.sh`/`.claude/settings.local.json` ne sont pas un enforcement web natif.
-3. Le modèle "repo stateful" (écriture persistante dans `workspace/*.md`) est partiel sans couche outillée dédiée.
-4. `runSubagent(...)` est un pattern d'orchestration conceptuel, pas une primitive plateforme standardisée en web.
-
-## 2.3 Implication
-- **Go partiel** en web pur (lecture + coaching + patch manuel).
-- **Go complet** en web si ajout d'un **custom connector MCP**.
+| Surface | Capacité | Statut | Détail |
+| --- | --- | --- | --- |
+| Claude Code terminal (local) | Édition repo local (`workspace/*.md`) | ✅ Go | Meilleur fit ADF/HITL. |
+| Claude Code terminal (local) | Skills locaux | ✅ Go | Support local direct. |
+| Claude Code terminal (local) | MCP local | ✅ Go | Stable en usage repo-first. |
+| Claude Code terminal (local) | Remote MCP | ✅ Go | Dépend de la disponibilité du serveur MCP. |
+| Claude Desktop | Édition repo local | ✅ Go | Bon compromis non-terminal. |
+| Claude Desktop | Skills locaux | ✅ Go | Selon setup local. |
+| Claude Desktop | MCP local | ✅ Go | Compatible outils locaux. |
+| Claude Desktop | Remote MCP | ⚠️ Go partiel | Dépend réseau/sécurité/gouvernance. |
+| Extensions IDE Claude | Édition repo local | ✅ Go | Très bon pour boucle courte + git. |
+| Extensions IDE Claude | Skills/MCP | ⚠️ Go partiel | Dépend de la configuration poste et des droits org. |
+| Claude Web + Connectors | Connecteur GitHub (repo privé) | ⚠️ Go partiel | Permet l'accès au code, mais ne remplace pas une orchestration agentique complète orientée ADF/HITL. |
+| Claude Web + Connectors | Skills locaux (fichier unique) | ⛔ Non-go | Limitation structurelle si un seul fichier skill est exploitable: incompatible avec l'architecture multi-skills/subagents visée. |
+| Claude Web + Connectors | Custom connector (BETA) | ⚠️ Go partiel | Ajout via URL de serveur MCP remote. |
+| Claude Web + Connectors | MCP métier ADF | ⚠️ Go partiel | Sans connecteur métier réellement opérationnel en web, le flux reste majoritairement coaching/revue + patch manuel. |
+| Claude Code Web | Repo cloud (VM) | ⚠️ Go partiel | Dépend du setup cloud et de la persistance d'état. |
 
 ---
 
-## 3) Partie Codex (OpenAI)
+## 3) Codex
 
-## 3.1 Ce qui est aligné
-### Codex local/CLI/IDE
-- Très bon fit avec la structure repo-first et l'édition ciblée.
-- MCP supporté (CLI/IDE), configuration partageable.
-- Exécution terminal et workflows Git naturels.
-
-### Codex cloud environment
-- Compatible pour opérations repo + terminal sandbox.
-- Très utile pour tests, onboarding technique, QA documentaires.
-
-## 3.2 Limites à surveiller
-1. Qualité dépend du montage réel du repo dans l'environnement.
-2. Les comportements Git doivent être cadrés (éviter amend/rewrite non demandés).
-3. Les scripts d'init doivent rester canon (`./install.sh project` puis `./install.sh reset`).
-
-## 3.3 Implication
-- **Go complet** pour local-first.
-- Pour étudiants non techniques, Codex seul ne résout pas l'exigence "zéro terminal".
+| Surface | Capacité | Statut | Détail |
+| --- | --- | --- | --- |
+| Codex CLI | Édition repo local (`workspace/*.md`) | ✅ Go | Référence pour exécution ADF/HITL robuste. |
+| Codex CLI | Skills locaux | ✅ Go | Intégration locale directe. |
+| Codex CLI | MCP local | ✅ Go | Bon support outillage local. |
+| Codex CLI | Remote MCP/connectors | ✅ Go | Selon setup et gouvernance. |
+| Codex Terminal | Édition/exécution locale | ✅ Go | Équivalent CLI au quotidien. |
+| Codex App Desktop | Repo local | ✅ Go | Plus accessible, dépend de la config locale. |
+| Codex App Desktop | Skills/MCP | ⚠️ Go partiel | Dépendances de configuration selon environnement. |
+| Extensions IDE Codex | Édition repo + git | ✅ Go | Très bon pour boucles courtes. |
+| Extensions IDE Codex | Skills/MCP | ⚠️ Go partiel | Variable selon intégration locale. |
+| OpenAI API + Connectors/MCP | Orchestration custom | ✅ Go | Puissant si gouvernance maîtrisée. |
+| Codex Cloud / tâches distantes | Exécution sandbox distante | ⚠️ Go partiel | Cadrage explicite requis pour discipline ADF/HITL. |
+| ChatGPT Developer Mode + full MCP connectors | Browser-first entreprise | ⚠️ Go partiel | MCP local non natif ; dépendances admin/réseau. |
 
 ---
 
-## 4) Schémas Mermaid
+## 4) Vérification de complétude
 
-## 4.1 Décision produit (simple)
-
-```mermaid
-flowchart TD
-    A[Objectif: init etudiant < 5 min] --> B{Canal principal = navigateur web ?}
-    B -->|Oui| C[Claude Web + GitHub connector]
-    C --> D{Besoin d'ecriture fiable\netat persistant ?}
-    D -->|Non| E[Mode coaching + patch manuel]
-    D -->|Oui| F[Ajouter MCP]
-    F --> G{Exigence securite/gouvernance elevee ?}
-    G -->|Non| H[MCP unique]
-    G -->|Oui| I[Double MCP]
-    B -->|Non| J[Codex / Claude Code local-first]
-```
-
-## 4.2 Architecture cible MCP (lisible)
-
-```mermaid
-flowchart LR
-    U[Etudiant Navigateur] --> CW[Claude Web]
-
-    CW -->|Connector 1| MA[MCP Authoring]
-    CW -->|Connector 2 optionnel| MR[MCP Research]
-
-    MA --> WS[Workspace documents]
-    MA --> KN[Knowledge folder]
-    MA --> TP[Templates read only]
-    MA --> MY[Method yaml]
-
-    MR --> EXT[Sources externes web api bases]
-```
-
-## 4.3 Répartition des responsabilités
-
-```mermaid
-flowchart TB
-    O[Orchestrateur logique] --> S1[Plan d'etape]
-    O --> S2[Questions de cadrage]
-    O --> S3[Validation HITL]
-
-    M[MCP Authoring] --> A1[Read document]
-    M --> A2[Update XML blocks]
-    M --> A3[Set validation state]
-    M --> A4[Advance step]
-
-    R[MCP Research] --> R1[Market signals]
-    R --> R2[Benchmarks]
-    R --> R3[External evidence]
-```
-
----
-
-## 5) Recommandations exécutives
-
-## 5.1 Recommandation principale (ordre de marche)
-1. **Phase 1 immédiate (web rapide)**: Claude Web + GitHub connector, avec process manuel documenté.
-2. **Phase 2 robuste (web stateful)**: construire un **MCP serveur unique** avec 6 tools minimum:
-   - `get_status`
-   - `init_from_templates`
-   - `read_document`
-   - `update_step_blocks`
-   - `set_step_validation`
-   - `advance_step`
-3. **Phase 3 (si nécessaire)**: passer à **double MCP** (`Authoring` + `Research`) pour isolation sécurité et gouvernance avancée.
-
-## 5.2 Standards d'implémentation à respecter
-1. API orientée tools, stateless et idempotente.
-2. Validation serveur stricte (frontmatter + balises autorisées + étape active).
-3. Scopes filesystem minimaux et audit logs systématiques.
-4. Séparation `propose_update` / `apply_update` pour préserver HITL.
-5. Défenses explicites contre prompt injection / exfiltration inter-tools.
-
-## 5.3 Go / No-Go
-- **Codex / Claude Code local-first**: **Go**.
-- **Claude Web connector-only**: **Go partiel** (coaching + patch manuel).
-- **Web "comme local"**: **Go** uniquement avec **MCP**.
-
----
-
-## Sources officielles (sélection)
-
-### Anthropic
-- Claude Code setup: https://docs.anthropic.com/en/docs/claude-code/getting-started
-- Claude Code MCP: https://docs.anthropic.com/en/docs/claude-code/mcp
-- MCP overview: https://docs.anthropic.com/en/docs/mcp
-- Custom connectors (remote MCP): https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-integrations-using-remote-mcp
-- Building custom connectors: https://support.anthropic.com/en/articles/11503834-building-custom-connectors-via-remote-mcp
-
-### OpenAI
-- Connectors + MCP (API): https://platform.openai.com/docs/guides/tools-connectors-mcp
-- MCP overview: https://platform.openai.com/docs/mcp/overview
-- Docs MCP: https://platform.openai.com/docs/docs-mcp
-- Developer mode & MCP apps (ChatGPT): https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-connectors-in-chatgpt-beta
-- Codex use cases: https://developers.openai.com/codex/explore
+| Sévérité | Point de contrôle                  | Constat                                                                                                                                                                                 | Impact                                                                                  | Références                                |
+| ----------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------- |
+| 🔴 Critique | Moteur actif en conditions réelles | `workspace/` est vide (hors `.gitkeep`) ; les livrables ADF ne sont pas initialisés, donc aucun frontmatter actif ni checklist HITL en exécution.                                 | Le dispositif n'est pas observable en run réel.                                        | `workspace/`, `install.sh`              |
+| 🟠 Élevé  | Gouvernance Étapes 7/8/9 (JTBD)    | `methode.yaml` rattache l'étape 9 à `Brand Strategy` (JTBD inclus), tandis que `templates/SOLUTION.md` présente le JTBD comme bloc d'étape 7 sous rôle `Customer Journey`. | Ambiguïté de pilotage d'étape, de responsabilité éditoriale et de validation HITL. | `methode.yaml`, `templates/SOLUTION.md` |
+| 🟡 Moyen    | Garde-fous techniques               | Blocage d'édition `templates/` implémenté côté Claude local (`.claude/settings.local.json`), sans équivalent explicite côté Codex.                                          | Couverture de sécurité hétérogène selon environnement.                             | `install.sh`, `README.md`               |

@@ -127,19 +127,24 @@ Le kit applique une séparation claire des responsabilités :
 - `subagents/*/SKILL.md` = **comportement de chaque expert**.
 - `subagents/*/methode.yaml` = **frameworks/playbooks détaillés de chaque subagent** (et pas uniquement `brand-strategy`).
 
-Qui décide quoi :
+Vue unifiée de l'orchestration :
 
 ```mermaid
 flowchart TD
     U[Utilisateur] --> O[Orchestrateur\nSKILL.md racine]
     O --> M[methode.yaml racine\nordre des etapes + livrables]
+    O --> STEP[Etape active]
     O --> S1[Subagent A\nSKILL.md + methode.yaml]
     O --> S2[Subagent B\nSKILL.md + methode.yaml]
     O --> S3[Subagent N\nSKILL.md + methode.yaml]
-    S1 --> W[workspace/*.md]
-    S2 --> W
-    S3 --> W
-    O --> V[Validation HITL\nchecklists]
+    S1 --> XML[Update bloc XML cible]
+    S2 --> XML
+    S3 --> XML
+    STEP --> XML
+    XML --> W[workspace/*.md]
+    XML --> HITL[Validation humaine checkbox]
+    HITL --> NEXT[Transition etape suivante]
+    O -.interdit.-> TMP[templates]
 ```
 
 ### Édition ciblée (Format ADF)
