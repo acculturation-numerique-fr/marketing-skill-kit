@@ -13,7 +13,7 @@ actions_suivantes:
 <!-- TEMPLATE_WARNING_START -->
 > [!WARNING]
 > ⚠️ **MODÈLE VIERGE — NE PAS ÉDITER**
-> Ce fichier sert de modèle pédagogique pour initialiser vos documents. 
+> Ce fichier sert de modèle pédagogique pour initialiser vos documents.
 > Pour rédiger vos livrables ou interagir avec l'agent, travaillez exclusivement sur les fichiers du dossier `workspace/` (ex. `workspace/ENTREPRISE.md`).
 <!-- TEMPLATE_WARNING_END -->
 

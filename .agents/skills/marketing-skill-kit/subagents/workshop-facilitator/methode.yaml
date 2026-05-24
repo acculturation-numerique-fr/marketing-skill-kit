@@ -4,7 +4,7 @@ frameworks:
     category: "Génération d'idées créatives"
     description: "Générer un maximum d'idées sans filtrage. A/C : classement par pertinence post-session."
     trigger: "Besoin d'explorer des solutions multiples sans plafond."
-    
+
   - id: brainwriting
     name: "Brainwriting (6-3-5)"
     category: "Génération d'idées créatives"

@@ -28,7 +28,7 @@ install_codex_user() {
   echo "✓ Codex global skill installed: ~/.agents/skills/$SKILL"
 }
 
-# --- Verify the local repo is complete + seed workspace ----------------------
+# --- Verify the local repo is complete (workspace stays empty by default) ----
 install_project() {
   local missing=0
   for f in "AGENTS.md" ".agents/skills/$SKILL/SKILL.md" "methode.yaml"; do
@@ -38,16 +38,8 @@ install_project() {
     [ -d "$ROOT/$d" ] || { echo "✗ Missing required directory: ./$d"; missing=1; }
   done
 
-  local ws_files
-  ws_files=$(find "$ROOT/workspace" -mindepth 1 -maxdepth 1 ! -name '.gitkeep' -print -quit 2>/dev/null || true)
-  if [ ! -d "$ROOT/workspace" ] || [ -z "$ws_files" ]; then
-    echo "• Seeding ./workspace from ./templates..."
-    mkdir -p "$ROOT/workspace"
-    for f in "$ROOT"/templates/*.md; do
-      [ -e "$f" ] || continue
-      sed '/<!-- TEMPLATE_WARNING_START -->/,/<!-- TEMPLATE_WARNING_END -->/d' "$f" > "$ROOT/workspace/$(basename "$f")"
-    done
-  fi
+  mkdir -p "$ROOT/workspace"
+  touch "$ROOT/workspace/.gitkeep"
 
   generate_local_settings
 
@@ -58,7 +50,7 @@ install_project() {
   echo "  - Skill        : ./.agents/skills/$SKILL/SKILL.md  (+ agents/openai.yaml for Codex)"
   echo "  - Methodology  : ./methode.yaml"
   echo "  - Input        : ./knowledge/   (drop your case here, then run /init)"
-  echo "  - Deliverables : ./workspace/   (5 ADF files)"
+  echo "  - Deliverables : ./workspace/   (generated on /init or ./install.sh reset)"
   echo "  - Permissions  : ./.claude/settings.local.json  (generated, git-ignored)"
 }
 

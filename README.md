@@ -64,12 +64,12 @@ graph LR
         K["knowledge/"]
         T["templates/"]
     end
-  
+
     subgraph Moteur
         S[".agents/"]
         A(("Agent IA"))
     end
-  
+
     subgraph Output
         W["workspace/"]
     end
@@ -85,7 +85,7 @@ graph LR
 ## Démarrer un projet
 
 1. **Cloner et initialiser le dépôt** :
-   Téléchargez le projet et préparez l'environnement (cela copie les modèles dans `workspace/` et génère les permissions locales de sécurité).
+   Téléchargez le projet et préparez l'environnement (cela prépare le dépôt et génère les permissions locales de sécurité).
    ```bash
    git clone https://github.com/RomeoCavazza/marketing-skill-kit mon-projet-marketing
    cd mon-projet-marketing
@@ -99,7 +99,7 @@ graph LR
 4. **Démarrer la session** :
    - **Claude Code** lit [`CLAUDE.md`](CLAUDE.md) (qui importe [`AGENTS.md`](AGENTS.md)). Ouvrez le repo et décrivez votre besoin (boot automatique).
    - **Codex** lit [`AGENTS.md`](AGENTS.md) directement. Tapez **`$marketing-skill-kit`** pour forcer l'exécution.
-5. **Cadrer avec l'agent** : Lancez la commande **`/init`** dans le chat. L'agent analyse votre contexte (`knowledge/`) et commence à travailler sur vos livrables (`workspace/`).
+5. **Cadrer avec l'agent** : Lancez la commande **`/init`** dans le chat. L'agent analyse votre contexte (`knowledge/`), initialise les livrables dans `workspace/`, puis démarre le travail.
 6. **Avancer et valider** : L'agent applique le framework requis et rédige de manière ciblée. Vous débloquez la suite en validant manuellement chaque étape (cases `- [ ]` → `- [x]`).
 
 > **Pourquoi deux fichiers racine ?** Claude Code ne lit pas [`AGENTS.md`](AGENTS.md) nativement (doc 2026) et Codex ne lit pas [`CLAUDE.md`](CLAUDE.md). Le [`CLAUDE.md`](CLAUDE.md) sert donc de pont (`@AGENTS.md`) pour garantir une source de vérité unique. L'option de symlink (`ln -s AGENTS.md CLAUDE.md`) est possible sur Mac/Linux, mais évitée ici pour garantir la compatibilité des `.zip`.

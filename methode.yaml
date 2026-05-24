@@ -138,7 +138,7 @@ sequences:
       - etape: "10"
         nom: "Stratégie de go-to-market"
         livrable: GTM
-        balises_xml: ["customer_journey", "ecosysteme_editorial", "leviers_activation"]
+        balises_xml: ["customer_journey", "ecosysteme_editorial", "production_actifs", "leviers_activation"]
         agent: "Campaign Planner"
-        framework: "Customer Journey + leviers d'activation"
-        but: "Cartographier le parcours, l'écosystème éditorial et les leviers de lancement."
+        framework: "Customer Journey + content supply chain + leviers d'activation"
+        but: "Cartographier le parcours, structurer l'écosystème éditorial, matérialiser les actifs à produire, puis prioriser les leviers de lancement."
