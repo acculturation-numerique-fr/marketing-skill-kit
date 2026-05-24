@@ -19,6 +19,7 @@ marketing-skill-kit/
 ├── AGENTS.md          # Constitution de l'agent
 ├── CLAUDE.md          # Point d'entrée pour Claude Code (importe AGENTS.md)
 ├── README.md          # Ce fichier
+├── AUDIT.md           # Audit stratégique/technique (cloud, connectors, MCP)
 ├── install.sh         # Script d'installation
 ├── methode.yaml       # Séquence de la méthode (Source de vérité)
 ├── templates/         # Modèles ADF vierges (protégés)
