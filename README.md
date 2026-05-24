@@ -44,7 +44,7 @@ marketing-skill-kit/
 1. **Cloner et initialiser le dépôt** :
    Téléchargez le projet et préparez l'environnement (cela copie les modèles dans `workspace/` et génère les permissions locales de sécurité).
    ```bash
-   git clone <url-du-repo> mon-projet-marketing
+   git clone https://github.com/RomeoCavazza/marketing-skill-kit mon-projet-marketing
    cd mon-projet-marketing
    ./install.sh project
    ```
