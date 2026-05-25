@@ -23,19 +23,19 @@ actions_suivantes:
 *Guide rapide : ce document transforme la solution validée (SOLUTION.md) en plan de lancement actionnable. Il porte l'étape 10 — le lancement.*
 
 ## 1. Customer Journey
-<!-- INSTRUCTION : Étapes du parcours (de la prise de conscience à la fidélisation), moments de vérité, points de friction, canaux. Étape 10 — rôle Customer Journey. -->
+<!-- INSTRUCTION : Étapes du parcours (de la prise de conscience à la fidélisation), moments de vérité, points de friction, canaux. Étape 10 — rôle Campaign Planner (contribution Customer Journey). -->
 <customer_journey>
 [Décrivez le parcours étape par étape. Pour chacune : besoin client, canal, message, friction éventuelle.]
 </customer_journey>
 
 ## 2. Écosystème éditorial
-<!-- INSTRUCTION : Déclinaison du message par canal (mini-site/landing, social, emails de conquête). Cohérence ton/claims avec le positionnement de SOLUTION.md. Étape 10 — rôle Content Factory. -->
+<!-- INSTRUCTION : Déclinaison du message par canal (mini-site/landing, social, emails de conquête). Cohérence ton/claims avec le positionnement de SOLUTION.md. Étape 10 — rôle Campaign Planner (contribution Content Factory). -->
 <ecosysteme_editorial>
 [Listez les actifs numériques à produire et l'angle éditorial de chacun, alignés sur le positionnement.]
 </ecosysteme_editorial>
 
 ## 3. Production des actifs numériques
-<!-- INSTRUCTION : Définissez les livrables concrets de lancement (mini-site / landing page, publications social media, emails de conquête), avec owner, deadline, format, message-clé et KPI attendu. Étape 10 — rôle Content Factory. -->
+<!-- INSTRUCTION : Définissez les livrables concrets de lancement (mini-site / landing page, publications social media, emails de conquête), avec owner, deadline, format, message-clé et KPI attendu. Étape 10 — rôle Campaign Planner (contribution Content Factory). -->
 <production_actifs>
 [Listez les actifs à produire immédiatement avec un niveau opérationnel : objectif, format, canal, responsable, échéance, dépendances.]
 </production_actifs>

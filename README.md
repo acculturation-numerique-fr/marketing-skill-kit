@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Standard: ADF](https://img.shields.io/badge/Standard-ADF-brightgreen.svg)](AGENTS.md)
 [![Agent: Claude & Codex](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex-orange.svg)](#démarrer-un-projet)
-[![Obsidian: Compatible](https://img.shields.io/badge/Obsidian-Compatible-purple.svg)](#dashboard-obsidian-id)
+[![Obsidian: Compatible](https://img.shields.io/badge/Obsidian-Compatible-purple.svg)](#dashboard-obsidian)
 
 ---
 
@@ -113,19 +113,7 @@ graph LR
 
 Piloté par [`methode.yaml`](methode.yaml), le framework contraint l'IA à travers une logique déclarative. Il séquence 10 étapes strictes où l'agent adopte un rôle précis, avec des instructions systémiques et des permissions spécifiques. Cela garantit une exécution prévisible et évite la dérive conversationnelle.
 
-Le kit propose deux niveaux de profondeur méthodologique (déclarés dans [`methode.yaml`](methode.yaml)) :
-- **`standard`** (par défaut) : parcours court, orienté exécution et pédagogie.
-- **`approfondi`** (optionnel) : ajoute des analyses avancées (ex. Ansoff, AHP simplifié, Delphi léger, Monte Carlo simplifié) sur certaines étapes, sans changer la séquence des 10 étapes.
 
-Commandes disponibles :
-- `/mode standard`
-- `/mode approfondi`
-
-Le kit applique une séparation claire des responsabilités :
-- [`methode.yaml`](methode.yaml) (racine) = **séquence canonique** (10 étapes, 5 livrables, mapping des rôles).
-- [`.agents/skills/marketing-skill-kit/SKILL.md`](.agents/skills/marketing-skill-kit/SKILL.md) = **logique d'orchestration**.
-- `subagents/*/SKILL.md` = **comportement de chaque expert**.
-- `subagents/*/methode.yaml` = **frameworks/playbooks détaillés de chaque subagent** (et pas uniquement `brand-strategy`).
 
 Vue unifiée de l'orchestration :
 
@@ -188,6 +176,6 @@ Commandes utiles :
 
 Les cases de validation (`- [ ]`) agissent comme des variables booléennes de transition conditionnant la progression. Si un crochet reste vide, l'agent bloque logiciellement le passage à l'étape suivante, fonctionnant comme un système de "Merge Gate" (Pull Request). Ce mécanisme impose un alignement continu entre l'utilisateur et la machine. Vos commentaires textuels sont traités en priorité avant toute validation.
 
-### <a id="dashboard-obsidian-id"></a>Dashboard Obsidian
+### Dashboard Obsidian
 
 Le projet est pensé pour s'intégrer nativement à **Obsidian**. Le système de fichiers sert de base de données Markdown. En ouvrant le dépôt dans Obsidian, le plugin **Dataview** requête les métadonnées YAML pour compiler un tableau de bord de suivi dynamique en temps réel ([`templates/_DASHBOARD.md`](templates/_DASHBOARD.md)), sans nécessiter la moindre ligne de code front-end. En l'absence d'Obsidian, la structure YAML reste parfaitement lisible.

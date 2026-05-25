@@ -195,10 +195,10 @@ livrables:
     role: "Constat, objectifs SMART, moyens, indicateurs"
   - id: SOLUTION
     fichier: "workspace/SOLUTION.md"
-    role: "Offre, cibles, positionnement, différenciation"
+    role: "Offre, cibles, positionnement, différenciation, JTBD, USP, Value Proposition Canvas"
   - id: GTM
     fichier: "workspace/GTM.md"
-    role: "JTBD, USP, Value Proposition Canvas, Customer Journey, activation"
+    role: "Customer Journey, écosystème éditorial, production d'actifs, leviers d'activation"
 
 # -----------------------------------------------------------------------------
 #  Séquence : 10 étapes (issues du Bootcamp GTM), mappées aux 5 livrables.
