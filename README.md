@@ -14,30 +14,32 @@
 ## Arborescence du projet
 
 **1. Structure racine**
+
 ```text
 marketing-skill-kit/
-├── AGENTS.md          # Constitution de l'agent
-├── CLAUDE.md          # Point d'entrée pour Claude Code (importe AGENTS.md)
-├── README.md          # Ce fichier
-├── AUDIT.md           # Audit stratégique/technique (cloud, connectors, MCP)
-├── install.sh         # Script d'installation
-├── methode.yaml       # Séquence de la méthode (Source de vérité)
+├── AGENTS.md
+├── CLAUDE.md          # Importe AGENTS.md
+├── README.md
+├── AUDIT.md
+├── install.sh
+├── methode.yaml
 ├── templates/         # Modèles ADF vierges (protégés)
 ├── knowledge/         # Vos sources pour le cas pratique (vide)
 ├── workspace/         # Fichiers de travail actifs de vos livrables (vide)
-└── .agents/           # Moteur du skill (orchestrateur et subagents)
+└── .agents/           # Moteur du skill, orchestrateur et subagents
 ```
 
 **2. Architecture Agentique**
+
 ```text
 .agents/skills/marketing-skill-kit/
-├── SKILL.md                          # Orchestrateur (pilote les étapes)
+├── SKILL.md                          # Orchestrateur
 ├── agents/
-│   └── openai.yaml                   # Métadonnées Codex (invocation CLI)
+│   └── openai.yaml                   # Métadonnées Codex
 └── subagents/                        # Les 7 experts mobilisés à la demande
     ├── brand-strategy/
-    │   ├── SKILL.md                  # Comportement (Prompt Système XML)
-    │   └── methode.yaml              # Données expertes (Frameworks)
+    │   ├── SKILL.md                  # Comportement
+    │   └── methode.yaml              # Données expertes
     ├── campaign-planner/
     ├── content-factory/
     ├── customer-journey/
@@ -56,10 +58,10 @@ marketing-skill-kit/
 | [`templates/`](templates/) | **Modèles** — Les 5 livrables vierges au format ADF. Protégés en écriture.          |
 | [`workspace/`](workspace/) | **Output** — Vos 5 livrables stratégiques co-développés avec l'agent.                |
 | [`.agents/`](.agents/)     | **Moteur** — L'orchestrateur de la méthodologie et les configurations d'agents.        |
+
 ---
 
 ## Flux de données
-
 
 ```mermaid
 graph LR
@@ -114,8 +116,6 @@ graph LR
 ### Orchestration as Code
 
 Piloté par [`methode.yaml`](methode.yaml), le framework contraint l'IA à travers une logique déclarative. Il séquence 10 étapes strictes où l'agent adopte un rôle précis, avec des instructions systémiques et des permissions spécifiques. Cela garantit une exécution prévisible et évite la dérive conversationnelle.
-
-
 
 Vue unifiée de l'orchestration :
 
