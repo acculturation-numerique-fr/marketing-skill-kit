@@ -32,6 +32,8 @@ marketing-skill-kit/
 ```text
 .agents/skills/marketing-skill-kit/
 ├── SKILL.md                          # Orchestrateur (pilote les étapes)
+├── agents/
+│   └── openai.yaml                   # Métadonnées Codex (invocation CLI)
 └── subagents/                        # Les 7 experts mobilisés à la demande
     ├── brand-strategy/
     │   ├── SKILL.md                  # Comportement (Prompt Système XML)
