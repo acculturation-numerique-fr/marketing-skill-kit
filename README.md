@@ -23,8 +23,8 @@ marketing-skill-kit/
 ├── install.sh         # Script d'installation
 ├── methode.yaml       # Séquence de la méthode (Source de vérité)
 ├── templates/         # Modèles ADF vierges (protégés)
-├── knowledge/         # Vos sources pour le cas pratique
-├── workspace/         # Fichiers de travail actifs de vos livrables
+├── knowledge/         # Vos sources pour le cas pratique (vide)
+├── workspace/         # Fichiers de travail actifs de vos livrables (vide)
 └── .agents/           # Moteur du skill (orchestrateur et subagents)
 ```
 
